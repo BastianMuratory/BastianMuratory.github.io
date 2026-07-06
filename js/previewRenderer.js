@@ -29,7 +29,7 @@ function capitalizeGenre(genre) {
   return genre
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join('-');
+    .join(' ');
 }
 
 function renderProjectsPreview() {

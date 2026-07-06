@@ -3,9 +3,11 @@ document.addEventListener('DOMContentLoaded', function() {
   const filterContainer = document.getElementById('feature-filters');
   const filterCollapse = document.getElementById('filterCollapse');
   const filterToggleText = document.getElementById('filter-toggle-text');
-  const professionalContainer = document.getElementById('professional-projects');
-  const personalContainer = document.getElementById('personal-projects');
-  const academicContainer = document.getElementById('academic-projects');
+  const containersByType = {
+    professional: document.getElementById('professional-projects'),
+    personal: document.getElementById('personal-projects'),
+    academic: document.getElementById('academic-projects')
+  };
   let selectedFilters = new Set();
 
   // Update collapse button text
@@ -57,19 +59,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Render projects by category
   function renderProjectsByType() {
-    professionalContainer.innerHTML = '';
-    personalContainer.innerHTML = '';
-    academicContainer.innerHTML = '';
-
+    Object.values(containersByType).forEach(container => { container.innerHTML = ''; });
     projectsData.forEach(project => {
-      const card = createProjectCard(project);
-      if (project.type === 'professional') {
-        professionalContainer.appendChild(card);
-      } else if (project.type === 'personal') {
-        personalContainer.appendChild(card);
-      } else if (project.type === 'academic') {
-        academicContainer.appendChild(card);
-      }
+      containersByType[project.type]?.appendChild(createProjectCard(project));
     });
   }
 

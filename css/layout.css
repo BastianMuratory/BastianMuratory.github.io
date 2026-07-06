@@ -30,11 +30,6 @@ img {
   background-color: var(--color-bg-neutral);
 }
 
-#project-header {
-  text-align: center;
-  margin: 0 auto;
-}
-
 .intro-box {
   background-color: var(--color-bg-neutral);
   padding: 24px 32px;
@@ -85,149 +80,6 @@ img {
 }
 
 
-
-
-/* Portfolio Header */
-
-#portfolio-header {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-#portfolio-header-image-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex-basis: 50%;
-}
-
-.portfolio-header-image {
-  width: 100%;
-  height: auto;
-}
-
-#portfolio-header-text-container {
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
-  flex-basis: 50%;
-}
-
-
-
-
-/* About Section */
-
-#about-section {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.about-section-content {
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
-}
-
-
-
-
-/* Project Section */
-
-#my-work-section {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.projects-container {
-  display: flex;
-  gap: 34px 16px;
-  flex-wrap: wrap;
-}
-
-    /* Project Cards */
-
-    .project-card {
-      max-width: calc((100% - 32px) / 3);
-      display: flex;
-      flex-direction: column;
-      gap: 34px;
-    }
-
-    .project-card-text-container {
-      flex-direction: column;
-      display: flex;
-      gap: 16px
-    }
-
-    .project-image {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      object-position: center;
-    }
-
-
-
-
-/* Project Pages */
-
-#project-header {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.project-header-image {
-  width: 100%;
-  height: auto;
-}
-
-#project-details {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.project-details-content {
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
-}
-
-/* Project Gallery */
-
-#project-gallery {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.project-gallery-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 34px 16px;
-}
-
-.gallery-image-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.gallery-image-container.half-width {
-  width: calc((100% - 16px) / 2);
-}
-
-.gallery-image {
-  width: 100%;
-  height: auto;
-}
-
 /* HERO SECTION */
 .hero-section {
   display: flex;
@@ -264,12 +116,6 @@ img {
   transform: rotate(90deg);
   width: auto;
   height: auto;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
 }
 
 /* ABOUT SECTION WITH PICTURE - CARD LAYOUT */
@@ -344,11 +190,6 @@ img {
   margin-bottom: 0;
 }
 
-.section-preview-header p {
-  margin-bottom: 0;
-  color: var(--color-text-muted, #666);
-}
-
 .card-link {
   display: inline-flex;
   align-items: center;
@@ -366,236 +207,7 @@ img {
 .card-link:hover {
   background: var(--color-primary);
   color: white;
-}
-
-/* ORIGAMI PAGE */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 32px;
-}
-
-.origami-item {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 200ms ease-in-out;
-}
-
-.origami-item:hover {
-  transform: translateY(-8px);
-}
-
-.gallery-image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-
-.origami-info {
-  padding: 24px;
-  background: white;
-}
-
-.origami-title {
-  margin: 0 0 12px 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.origami-description {
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 16px;
-}
-
-.card-link:hover {
   gap: 12px;
-}
-
-
-.origami-details {
-  display: flex;
-  gap: 12px;
-}
-
-.detail-badge {
-  display: inline-block;
-  background: #f0f0f0;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.tips-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.tip-card {
-  padding: 32px;
-  background: #f9f9f9;
-  border-radius: 12px;
-  border-left: 4px solid #0066cc;
-}
-
-.tip-title {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-/* GAMES REVIEWS PAGE */
-.reviews-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.review-card {
-  padding: 32px;
-  background: #f9f9f9;
-  border-radius: 12px;
-  border-left: 4px solid #0066cc;
-}
-
-.review-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 16px;
-}
-
-.review-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.review-meta {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
-.review-rating {
-  color: #ffa500;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.review-date {
-  color: #666;
-  font-size: 14px;
-}
-
-.review-content {
-  margin-bottom: 16px;
-  line-height: 1.8;
-}
-
-.review-tags {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.tag {
-  display: inline-block;
-  background: #e8f0ff;
-  color: #0066cc;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.stat-card {
-  padding: 40px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.stat-number {
-  font-size: 36px;
-  font-weight: 700;
-}
-
-.stat-label {
-  font-size: 14px;
-  opacity: 0.9;
-}
-
-/* PROJECTS PAGE */
-.projects-section {
-  margin-bottom: 60px;
-}
-
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.project-entry {
-  padding: 24px;
-  background: #f9f9f9;
-  border-radius: 12px;
-  border-left: 4px solid #0066cc;
-}
-
-.entry-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 16px;
-}
-
-.entry-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.entry-date {
-  color: #666;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.tech-stack {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-
-.tech-tag {
-  display: inline-block;
-  background: #e8f0ff;
-  color: #0066cc;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
 }
 
 /* PAGE HEADER */
@@ -624,13 +236,6 @@ img {
 @media only screen and (max-width: 1200px) {
   #main-content {
     margin: 110px 50px 70px 50px;
-  }
-
-  .sections-grid,
-  .gallery-grid,
-  .tips-container,
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -665,18 +270,6 @@ img {
     margin: 100px 24px 60px 24px;
   }
 
-  .sections-grid,
-  .gallery-grid,
-  .tips-container,
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .review-header {
-    flex-direction: column;
-    gap: 12px;
-  }
-
   .hero-title-with-cta {
     flex-direction: column;
     align-items: flex-start;
@@ -685,10 +278,6 @@ img {
   .button-hero {
     margin-left: 0;
     align-self: flex-start;
-  }
-
-  .hero-cta {
-    flex-direction: column;
   }
 }
 

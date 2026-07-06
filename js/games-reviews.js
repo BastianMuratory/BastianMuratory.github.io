@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', function() {
     card.className = 'col-12';
     card.setAttribute('data-genres', game.genres);
     card.setAttribute('data-rating', game.rating);
-    card.setAttribute('data-date', game.date);
     card.setAttribute('data-year', game.date);
 
     const stars = generateStars(game.rating);
@@ -179,8 +178,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Sort
     const sortValue = sortSelect?.value || 'date-desc';
     filtered.sort((a, b) => {
-      const aDate = parseFloat(a.getAttribute('data-date'));
-      const bDate = parseFloat(b.getAttribute('data-date'));
+      const aDate = parseFloat(a.getAttribute('data-year'));
+      const bDate = parseFloat(b.getAttribute('data-year'));
       const aRating = parseFloat(a.getAttribute('data-rating'));
       const bRating = parseFloat(b.getAttribute('data-rating'));
 
@@ -192,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Render
     reviewsContainer.innerHTML = '';
-    filtered.forEach(card => reviewsContainer.appendChild(card.cloneNode(true)));
+    filtered.forEach(card => reviewsContainer.appendChild(card));
   }
 
   sortSelect?.addEventListener('change', applyFiltersAndSort);

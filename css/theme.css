@@ -21,13 +21,9 @@
 
 /* Apply to body */
 body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-color: var(--color-bg-light);
   color: var(--color-text-dark);
-}
-
-/* Section and about backgrounds */
-.about-section {
-  background-color: var(--color-bg-neutral) !important;
 }
 
 /* Cards styling */
@@ -116,17 +112,6 @@ a:hover,
 }
 
 /* Custom button styles */
-.button-primary {
-  background-color: var(--color-primary) !important;
-  border-color: var(--color-primary) !important;
-  color: white !important;
-}
-
-.button-primary:hover {
-  background-color: #d97757 !important;
-  border-color: #d97757 !important;
-}
-
 .button-secondary {
   background-color: transparent !important;
   color: var(--color-primary) !important;
