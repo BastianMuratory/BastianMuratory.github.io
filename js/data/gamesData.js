@@ -2,9 +2,9 @@
 // To add an optional image to a game, add an 'image' property with the image path
 const gamesData = [
 	// 2026
-	{ title: "Lumentale", rating: "3", date: "2026", month: "6", genres: "", description: "", image: "" },
-	{ title: "Pokemon ZA", rating: "3", date: "2026", month: "5", genres: "", description: "", image: "" },
-	{ title: "Cat Quest 3", rating: "3", date: "2026", month: "4", genres: "action-rpg,adventure,indie,co-op,fantasy", description: "", image: "" },
+	{ title: "Lumentale", rating: "3", date: "2026", month: "6", genres: "rpg,creature-collection,turn-based,adventure,indie", description: "A nice take on the monster-collector genra where you help Trey recover his lost memories alongside creatures called Animon.<br>A good Pokemon-like with its own identity, even if it doesn't reinvent the formula.", image: "../assets/images/Games/Lumentale.jpg" },
+	{ title: "Pokemon ZA", rating: "3", date: "2026", month: "5", genres: "rpg,action,creature-collection", description: "Let(s take another look at the Legends formula.<br>The real-time battles are a nice change of pace, but exploring a single city doesn't have the same magic as a full region.", image: "../assets/images/Games/PokemonZA.png", squareImage: true },
+	{ title: "Cat Quest 3", rating: "3", date: "2026", month: "4", genres: "action-rpg,adventure,indie,co-op,fantasy", description: "Sail the Purribean in search of the North Star treasure.<br>Same fun as the first two, but now with ships and pirate hats!", image: "../assets/images/Games/CatQuest3.jpg" },
 	{ title: "Tank Head", rating: "2", date: "2026", month: "2", genres: "roguelike,vehicle-combat,sci-fi", description: "You play as a little drone trying to reach a place known as Highpoint. To achieve this, pilot your tank, and scavenge equipment in a science-fiction world.<br>The story has awesome potential but I felt the end was missing something", image: "../assets/images/Games/TankHead.jpg" },
 	{ title: "KEEPER", rating: "3", date: "2026", month: "1", genres: "puzzle,exploration", description: "You are a ... Lighthouse ?? Yep that's what got me to play this game.<br>Explore a magnificent island helped by an original bird.<br>Although slow at the beginning, this game is worth trying just for the scenery.", image: "../assets/images/Games/Keeper.jpg" },
 	{ title: "Blasphemous", rating: "3", date: "2026", month: "1", genres: "metroidvania,indie,horror", description: "Yup, this one is hard, and unforgiving, the more you die the harder it gets !<br>Appart from that I really liked the gore/pixel-art style.", image: "../assets/images/Games/Blasphemous.jpg" },
@@ -44,7 +44,7 @@ const gamesData = [
 	{ title: "Tiny Tina's Wonderlands", rating: "4", date: "2023", month: "9", genres: "fps,action-rpg,co-op,comedy,fantasy", description: "", image: "../assets/images/Games/TinyTinaWonderland.jpg" },
 	{ title: "cobalt core", rating: "3", date: "2023", month: "8", genres: "card-game,roguelike,indie,turn-based-strategy", description: "", image: "../assets/images/Games/CobaltCore.jpg" },
 	{ title: "Zelda Breath Of The Wild", rating: "3", date: "2023", month: "7", genres: "action-adventure,open-world,exploration,fantasy", description: "", image: "../assets/images/Games/ZeldaBreathOfTheWild.jpg" },
-	{ title: "Mario + Rabbids: Sparks of Hope", rating: "2", date: "2023", month: "6", genres: "", description: "", image: "" },
+	{ title: "Mario + Rabbids: Sparks of Hope", rating: "2", date: "2023", month: "6", genres: "turn-based,turn-based-strategy,adventure,comedy", description: "Mario and the Rabbids are back, this time hopping between planets to save the galaxy.<br>The combat got more freedom of movement, but somehow the first one felt more fresh to me.", image: "../assets/images/Games/MarioRabbidsSparksOfHope.jpg", squareImage: true },
 	{ title: "Superliminal", rating: "4", date: "2023", month: "5", genres: "puzzle,indie", description: "", image: "../assets/images/Games/Superliminal.jpg" },
 	{ title: "Grounded", rating: "3", date: "2023", month: "4", genres: "survival,exploration,co-op,open-world", description: "", image: "../assets/images/Games/Grounded.jpg" },
 	{ title: "Cat Quest", rating: "2", date: "2023", month: "2", genres: "action-rpg,adventure,indie,fantasy", description: "", image: "../assets/images/Games/CatQuest.jpg" },
@@ -53,13 +53,13 @@ const gamesData = [
 	// 2022
 	{ title: "Cult of the Lamb", rating: "4", date: "2022", month: "", genres: "action-adventure,roguelike,building,indie", description: "", image: "../assets/images/Games/CultOfTheLamb.png" },
 	{ title: "Wildfrost", rating: "3", date: "2022", month: "", genres: "card-game,roguelike,indie,turn-based-strategy", description: "", image: "../assets/images/Games/Wildfrost.jpg" },
-	{ title: "Kirby and the forgotten land", rating: "4", date: "2022", month: "", genres: "", description: "", image: "" },
+	{ title: "Kirby and the forgotten land", rating: "4", date: "2022", month: "", genres: "platformer,adventure,action", description: "It's been a loooong time since I havn't touched a kirby game ... still feels amazing,<br>Kinda have a mario odyssey style gameplay but much more linear", image: "../assets/images/Games/KirbyForgottenLand.jpg", squareImage: true },
 	{ title: "Pokemon Legends: Arceus", rating: "4", date: "2022", month: "", genres: "rpg,action,creature-collection", description: "", image: "../assets/images/Games/PokemonLegendArceus.avif" },
 	{ title: "Pokemon Brilliant Diamond", rating: "2", date: "2022", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonBrilliantDiamond.avif" },
 	{ title: "Aperture Desk Job", rating: "4", date: "2022", month: "", genres: "puzzle,comedy", description: "", image: "../assets/images/Games/ApertureDeskJob.jpg" },
 	{ title: "Patch Quest", rating: "3", date: "2022", month: "", genres: "roguelike,indie,exploration", description: "", image: "../assets/images/Games/PatchQuest.jpg" },
 	{ title: "Nobody Saves the World", rating: "1", date: "2022", month: "", genres: "action-rpg,adventure,fantasy", description: "", image: "../assets/images/Games/NobodySavesTheWorld.jpg" },
-	{ title: "Mario + The Lapins Crétins Kingdom Battle", rating: "3", date: "2022", month: "", genres: "", description: "", image: "" },
+	{ title: "Mario + The Lapins Crétins Kingdom Battle", rating: "3", date: "2022", month: "", genres: "turn-based,turn-based-strategy,adventure,comedy", description: "Who thought mixing Mario with the Lapins Crétins in an XCOM-like would work ? Well it does!", image: "../assets/images/Games/MarioRabbidsKingdomBattle.jpg", squareImage: true },
 	{ title: "Little Nightmares 2", rating: "1", date: "2022", month: "", genres: "horror,adventure,narrative", description: "", image: "../assets/images/Games/LittleNightmare2.jpg" },
 	{ title: "Maneater", rating: "4", date: "2022", month: "", genres: "action,adventure,open-world", description: "", image: "../assets/images/Games/Maneater.jpg" },
 
