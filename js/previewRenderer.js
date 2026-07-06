@@ -61,7 +61,7 @@ function renderOrigamiPreview() {
   const container = document.getElementById('origami-preview-container');
   if (!container) return;
 
-  // Show last N origami
+  // Show last N origami as preview
   const preview = origamiData.slice(-PREVIEW_CONFIG.origamiCount);
 
   container.innerHTML = preview.map(origami => `

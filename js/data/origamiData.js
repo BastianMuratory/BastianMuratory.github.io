@@ -1,6 +1,6 @@
 // Shared origami data - used by both origami.html and index.html
 // Add multiple images to the 'images' array for carousel support
-const origamiData = [ // beginner / intermediate / advanced
+const origamiData = [ // newest first
   {
     id: 1,
     title: "Humanoid Crane",

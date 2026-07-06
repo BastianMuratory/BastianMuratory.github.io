@@ -13,8 +13,9 @@ from pathlib import Path
 
 from PIL import Image
 
-DEFAULT_INPUT_DIR = Path("../assets/images/Origami")
-DEFAULT_OUTPUT_DIR = Path("../assets/images/Origami-optimized")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_INPUT_DIR = REPO_ROOT / "assets" / "images" / "Origami_old"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "assets" / "images" / "Origami-optimized"
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
 
 
