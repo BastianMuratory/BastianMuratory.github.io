@@ -18,14 +18,14 @@ DEFAULT_OUTPUT_DIR = Path("../assets/images/Origami-optimized")
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
 
 
-def convert_to_avif(src_path: Path, dst_path: Path, quality: int, speed: int) -> None:
-    if src_path.suffix.lower() == ".avif":
-        shutil.copy2(src_path, dst_path)
-        return
-
+def convert_to_avif(src_path: Path, dst_path: Path, quality: int, speed: int, max_size: int) -> None:
     with Image.open(src_path) as img:
+        if max(img.size) <= max_size and src_path.suffix.lower() == ".avif":
+            shutil.copy2(src_path, dst_path)
+            return
         if img.mode not in ("RGB", "RGBA"):
             img = img.convert("RGB")
+        img.thumbnail((max_size, max_size), Image.LANCZOS)
         img.save(dst_path, format="AVIF", quality=quality, speed=speed)
 
 
@@ -55,6 +55,12 @@ def main() -> int:
         default=5,
         help="AVIF speed/effort (0-10). Lower is slower/better.",
     )
+    parser.add_argument(
+        "--max-size",
+        type=int,
+        default=1600,
+        help="Maximum width/height in pixels; larger images are downscaled.",
+    )
     args = parser.parse_args()
 
     input_dir = args.input
@@ -79,7 +85,7 @@ def main() -> int:
             skipped += 1
             continue
 
-        convert_to_avif(src_path, dst_path, args.quality, args.speed)
+        convert_to_avif(src_path, dst_path, args.quality, args.speed, args.max_size)
         converted += 1
 
     print(f"Converted: {converted}")

@@ -46,6 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // Only load the slide currently shown; the other slides of the
+  // carousel are loaded on demand by the slide.bs.carousel handler.
+  const loadVisibleImage = (card) => {
+    const activeItem = card.querySelector('.carousel-item.active');
+    loadDeferredImages(activeItem || card);
+  };
+
   const renderOrigamiCards = () => {
     origamiContainer.innerHTML = origamiData.map((origami, index) => `
       <div class="col-12 col-sm-6 col-lg-4 origami-card" data-artist="${origami.artist}">
@@ -97,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        loadDeferredImages(entry.target);
+        loadVisibleImage(entry.target);
         observer.unobserve(entry.target);
       });
     }, { rootMargin: '300px 0px', threshold: 0.01 });
@@ -107,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach(card => {
       const rect = card.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) {
-        loadDeferredImages(card);
+        loadVisibleImage(card);
         observer.unobserve(card);
       }
     });

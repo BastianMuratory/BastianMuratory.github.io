@@ -121,6 +121,15 @@
   font-weight: 600;
 }
 
+/* Reserve space for images that haven't loaded yet (data-src is removed
+   once the real image is set), so cards below the fold don't all sit in
+   the viewport at first paint and trigger a mass load. */
+.origami-page .carousel-image[data-src] {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: rgba(20, 21, 22, 0.06);
+}
+
 .origami-page .badge.text-bg-info {
   background-color: rgba(199, 105, 62, 0.18) !important;
   color: var(--origami-accent-deep) !important;
