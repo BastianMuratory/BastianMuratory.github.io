@@ -6,6 +6,12 @@
   width: 100%;
 }
 
+.tool-container-wide {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
 /* Drop zone (WebP converter) */
 .drop-zone {
   border: 2px dashed var(--color-secondary);
@@ -46,4 +52,65 @@
 .qr-output img,
 .qr-output canvas {
   image-rendering: pixelated;
+}
+
+/* PDF page editor */
+.pdf-toolbar {
+  background-color: var(--color-bg-neutral);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.pdf-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.pdf-page-card {
+  background-color: white;
+  border: 2px solid var(--color-bg-neutral);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: grab;
+  transition: border-color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+  user-select: none;
+}
+
+.pdf-page-card:hover {
+  border-color: var(--color-secondary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.pdf-page-selected {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(240, 140, 93, 0.3);
+}
+
+.pdf-page-dragging {
+  opacity: 0.4;
+}
+
+.pdf-page-thumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.pdf-page-thumb canvas {
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.pdf-page-label {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
