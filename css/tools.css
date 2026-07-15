@@ -54,6 +54,14 @@
   image-rendering: pixelated;
 }
 
+/* Code textareas (JSON/XML formatter) */
+.code-area {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  white-space: pre;
+  resize: vertical;
+}
+
 /* PDF page editor */
 .pdf-toolbar {
   background-color: var(--color-bg-neutral);

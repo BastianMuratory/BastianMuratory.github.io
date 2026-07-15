@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+    <link rel="icon" href="../../assets/images/me600.png" />
+		<title>JSON / XML Formatter - Bastian Muratory</title>
+    <meta name="description" content="Format, minify and validate JSON and XML directly in your browser">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/utilities.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/tools.css">
+
+    <script defer src="../../js/tools/json-xml-formatter.js"></script>
+	</head>
+	<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <a href="../../index.html" class="button button-secondary">Home</a>
+      </div>
+      <div class="navbar-center">
+        <a href="../projects.html">Projects</a>
+        <a href="../origami.html">Origami</a>
+        <a href="../games-reviews.html">Games</a>
+        <a href="../tools.html">Tools</a>
+      </div>
+      <div class="navbar-right">
+        <a href="mailto:bastian.muratory@gmail.com" class="button button-secondary">Contact Me</a>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="container py-4">
+
+      <!-- PAGE HEADER -->
+      <section id="page-header">
+        <h1 class="main-title">🧹 JSON / XML Formatter</h1>
+        <p class="body-text">Paste JSON or XML below to validate, pretty-print or minify it. Everything happens in your browser: your data is never sent anywhere.</p>
+        <a href="../tools.html" class="card-link mt-3">← Back to Tools</a>
+      </section>
+
+      <!-- TOOL -->
+      <section class="tool-container-wide">
+
+        <!-- TOOLBAR -->
+        <div class="pdf-toolbar mb-4">
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            <div class="d-flex align-items-center gap-2">
+              <label for="lang-select" class="form-label fw-semibold mb-0">Language:</label>
+              <select id="lang-select" class="form-select w-auto">
+                <option value="auto" selected>Auto-detect</option>
+                <option value="json">JSON</option>
+                <option value="xml">XML</option>
+              </select>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label for="indent-select" class="form-label fw-semibold mb-0">Indent:</label>
+              <select id="indent-select" class="form-select w-auto">
+                <option value="2" selected>2 spaces</option>
+                <option value="4">4 spaces</option>
+                <option value="tab">Tabs</option>
+              </select>
+            </div>
+            <button id="format-btn" class="btn btn-outline-primary">Format</button>
+            <button id="minify-btn" class="btn btn-outline-primary">Minify</button>
+            <button id="copy-btn" class="btn btn-outline-secondary" disabled>Copy Output</button>
+            <button id="clear-btn" class="btn btn-outline-secondary ms-auto">Clear</button>
+          </div>
+        </div>
+
+        <!-- STATUS -->
+        <div id="status" class="d-none alert mb-4"></div>
+
+        <!-- EDITORS -->
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <label for="input-area" class="form-label fw-semibold">Input</label>
+            <textarea id="input-area" class="form-control code-area" rows="18" spellcheck="false" placeholder='{"paste": "your JSON here"} or <xml>here</xml>'></textarea>
+          </div>
+          <div class="col-lg-6">
+            <label for="output-area" class="form-label fw-semibold">Output</label>
+            <textarea id="output-area" class="form-control code-area" rows="18" spellcheck="false" readonly placeholder="Formatted output will appear here..."></textarea>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+      <a class="icon-link" href="mailto:bastian.muratory@gmail.com">
+        <img src="../../assets/icons/mail.svg" class="footer-icon" alt="email"/>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+	</body>
+</html>

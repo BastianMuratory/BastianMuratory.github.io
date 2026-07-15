@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+    <link rel="icon" href="../../assets/images/me600.png" />
+		<title>Image Resizer &amp; Compressor - Bastian Muratory</title>
+    <meta name="description" content="Resize and compress images directly in your browser">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/utilities.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/tools.css">
+
+    <script defer src="../../js/tools/image-resizer.js"></script>
+	</head>
+	<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <a href="../../index.html" class="button button-secondary">Home</a>
+      </div>
+      <div class="navbar-center">
+        <a href="../projects.html">Projects</a>
+        <a href="../origami.html">Origami</a>
+        <a href="../games-reviews.html">Games</a>
+        <a href="../tools.html">Tools</a>
+      </div>
+      <div class="navbar-right">
+        <a href="mailto:bastian.muratory@gmail.com" class="button button-secondary">Contact Me</a>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="container py-4">
+
+      <!-- PAGE HEADER -->
+      <section id="page-header">
+        <h1 class="main-title">📐 Image Resizer &amp; Compressor</h1>
+        <p class="body-text">Shrink your images by size or quality. Everything happens in your browser: your images are never uploaded anywhere.</p>
+        <a href="../tools.html" class="card-link mt-3">← Back to Tools</a>
+      </section>
+
+      <!-- TOOL -->
+      <section class="tool-container">
+
+        <!-- OPTIONS -->
+        <div class="pdf-toolbar mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-sm-4">
+              <label for="max-dimension" class="form-label fw-semibold mb-1">Max width/height (px)</label>
+              <input type="number" id="max-dimension" class="form-control" value="1920" min="1" step="1">
+              <small class="text-muted">Aspect ratio is preserved. Leave as-is to only compress.</small>
+            </div>
+            <div class="col-sm-4">
+              <label for="quality" class="form-label fw-semibold mb-1">Quality: <span id="quality-value">80</span>%</label>
+              <input type="range" id="quality" class="form-range" min="10" max="100" value="80">
+              <small class="text-muted">Applies to JPG and WebP output.</small>
+            </div>
+            <div class="col-sm-4">
+              <label for="output-format" class="form-label fw-semibold mb-1">Output format</label>
+              <select id="output-format" class="form-select">
+                <option value="original" selected>Same as input</option>
+                <option value="image/jpeg">JPG</option>
+                <option value="image/webp">WebP</option>
+                <option value="image/png">PNG (lossless, no quality setting)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <p class="drop-zone-text">Drag &amp; drop images here</p>
+          <p class="text-muted">or</p>
+          <label for="file-input" class="btn btn-outline-primary">Browse Files</label>
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        </div>
+
+        <div id="results-actions" class="d-none mt-4 d-flex gap-2 flex-wrap">
+          <button id="download-all" class="btn btn-outline-primary">Download All</button>
+          <button id="clear-all" class="btn btn-outline-secondary">Clear</button>
+        </div>
+
+        <div id="results" class="row g-4 mt-1">
+          <!-- Processed images rendered here -->
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+      <a class="icon-link" href="mailto:bastian.muratory@gmail.com">
+        <img src="../../assets/icons/mail.svg" class="footer-icon" alt="email"/>
+      </a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+	</body>
+</html>
