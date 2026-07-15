@@ -1,0 +1,49 @@
+/* Shared styles for the Tools pages */
+
+.tool-container {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Drop zone (WebP converter) */
+.drop-zone {
+  border: 2px dashed var(--color-secondary);
+  border-radius: 12px;
+  background-color: var(--color-bg-neutral);
+  padding: 48px 24px;
+  text-align: center;
+  transition: all 200ms ease-in-out;
+}
+
+.drop-zone-active {
+  border-color: var(--color-primary);
+  background-color: rgba(240, 140, 93, 0.1);
+}
+
+.drop-zone-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.drop-zone p {
+  margin-bottom: 8px;
+}
+
+/* QR code output */
+.qr-output {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  background-color: white;
+  border: 1px solid var(--color-bg-neutral);
+  border-radius: 12px;
+}
+
+.qr-output img,
+.qr-output canvas {
+  image-rendering: pixelated;
+}
