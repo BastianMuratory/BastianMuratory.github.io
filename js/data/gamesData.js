@@ -2,6 +2,9 @@
 // To add an optional image to a game, add an 'image' property with the image path
 const gamesData = [
 	// 2026
+	{ title: "Control, I'm Not Coming Back", rating: "4", date: "2026", month: "8", genres: "narrative,adventure,indie,space,sci-fi", description: "A short (and free) narrative game where you play a space cadet drifting alone after his ship breaks down, with Voyager 1 as unlikely company.<br>Barely an hour long, the visuals mix retro graphics with real footage and everything is synced to the music.<br>Not much gameplay to speak of, but it stayed in my head way longer than expected.", image: "../assets/images/Games/ControlImNotCommingBack.jpg" },
+	{ title: "Captain Toad: Treasure Tracker", rating: "3", date: "2026", month: "7", genres: "puzzle,platformer,adventure", description: "Poor Toad can't jump, can't fight, and still goes treasure hunting.<br>Each level is a tiny diorama you rotate around to spot every hidden gem, it's charming and very relaxing.<br>Levels are short though, so it works better as a game you pick up between two bigger ones.", image: "../assets/images/Games/CaptainToad.jpg" },
+	{ title: "Viewfinder", rating: "unranked", date: "2026", month: "6", genres: "puzzle,adventure,indie,narrative", description: "The concept is really neat: you take a photo, drop it into the world, and it becomes the world.<br>Loved the idea, but the way the story is told never got me hooked, so I put it down.", image: "../assets/images/Games/ViewFinder.jpg" },
 	{ title: "Lumentale", rating: "3", date: "2026", month: "6", genres: "rpg,creature-collection,turn-based,adventure,indie", description: "A nice take on the monster-collector genra where you help Trey recover his lost memories alongside creatures called Animon.<br>A good Pokemon-like with its own identity, even if it doesn't reinvent the formula.", image: "../assets/images/Games/Lumentale.jpg" },
 	{ title: "Subnautica 2", rating: "3", date: "2026", month: "5", genres: "survival,exploration,adventure,horror,open-world", description: "Really enjoyed the first 2 entries in the series, for now Subnautica 2 (early access beta) is a great game, with potential for great things, let's see what the devs have planned next!", image: "../assets/images/Games/Subnautica2.jpg" },
 	{ title: "Pokemon ZA", rating: "3", date: "2026", month: "5", genres: "rpg,action,creature-collection", description: "Let(s take another look at the Legends formula.<br>The real-time battles are a nice change of pace, but exploring a single city doesn't have the same magic as a full region.", image: "../assets/images/Games/PokemonZA.png", squareImage: true },
@@ -41,7 +44,7 @@ const gamesData = [
 	// 2023
 	{ title: "Pokemon Scarlet", rating: "2", date: "2023", month: "12", genres: "rpg,adventure,creature-collection,open-world", description: "", image: "../assets/images/Games/PokemonScarlet.jpg" },
 	{ title: "High On Life", rating: "4", date: "2023", month: "11", genres: "fps,action,comedy,narrative,shooter", description: "", image: "../assets/images/Games/HighOnLife.jpg" },
-	{ title: "Outer Wilds", rating: "5", date: "2023", month: "10", genres: "exploration,space,puzzle,adventure", description: "", image: "../assets/images/Games/OuterWilds.gif", squareImage: true },
+	{ title: "Outer Wilds", rating: "5", date: "2023", month: "10", genres: "exploration,space,puzzle,adventure", description: "You wake up on your home planet, climb into a little wooden spaceship, and go explore a solar system that has 22 minutes left to live.<br>Knowledge is the only thing you keep between loops, nothing else carries over ... and that's exactly what makes it brilliant.<br>Please go in blind, this is the kind of game you only get to discover once !", image: "../assets/images/Games/OuterWilds.gif", squareImage: true },
 	{ title: "Tiny Tina's Wonderlands", rating: "4", date: "2023", month: "9", genres: "fps,action-rpg,co-op,comedy,fantasy", description: "", image: "../assets/images/Games/TinyTinaWonderland.jpg" },
 	{ title: "cobalt core", rating: "3", date: "2023", month: "8", genres: "card-game,roguelike,indie,turn-based-strategy", description: "", image: "../assets/images/Games/CobaltCore.jpg" },
 	{ title: "Zelda Breath Of The Wild", rating: "3", date: "2023", month: "7", genres: "action-adventure,open-world,exploration,fantasy", description: "", image: "../assets/images/Games/ZeldaBreathOfTheWild.jpg" },
@@ -50,6 +53,7 @@ const gamesData = [
 	{ title: "Grounded", rating: "3", date: "2023", month: "4", genres: "survival,exploration,co-op,open-world", description: "", image: "../assets/images/Games/Grounded.jpg" },
 	{ title: "Cat Quest", rating: "2", date: "2023", month: "2", genres: "action-rpg,adventure,indie,fantasy", description: "", image: "../assets/images/Games/CatQuest.jpg" },
 	{ title: "Cat Quest 2", rating: "3", date: "2023", month: "2", genres: "action-rpg,adventure,indie,co-op,fantasy", description: "", image: "../assets/images/Games/CatQuest2.jpg" },
+	{ title: "Tunic", rating: "unranked", date: "2023", month: "", genres: "action-adventure,puzzle,indie,exploration", description: "A little fox with a sword, and an instruction manual you collect page by page, written in a language you can't read.<br>Really charming, but I never made it to the end of the story.", image: "../assets/images/Games/Tunic.jpg" },
 
 	// 2022
 	{ title: "Cult of the Lamb", rating: "4", date: "2022", month: "", genres: "action-adventure,roguelike,building,indie", description: "", image: "../assets/images/Games/CultOfTheLamb.png" },
@@ -63,22 +67,23 @@ const gamesData = [
 	{ title: "Mario + The Lapins Crétins Kingdom Battle", rating: "3", date: "2022", month: "", genres: "turn-based,turn-based-strategy,adventure,comedy", description: "Who thought mixing Mario with the Lapins Crétins in an XCOM-like would work ? Well it does!", image: "../assets/images/Games/MarioRabbidsKingdomBattle.jpg", squareImage: true },
 	{ title: "Little Nightmares 2", rating: "1", date: "2022", month: "", genres: "horror,adventure,narrative", description: "", image: "../assets/images/Games/LittleNightmare2.jpg" },
 	{ title: "Maneater", rating: "4", date: "2022", month: "", genres: "action,adventure,open-world", description: "", image: "../assets/images/Games/Maneater.jpg" },
+	{ title: "Fez", rating: "3", date: "2022", month: "1", genres: "platformer,puzzle,indie,exploration", description: "A 2D platformer where you rotate the whole world in 3D to line the platforms up.<br>Very original, and the puzzles are really well executed.", image: "../assets/images/Games/fez.jpg" },
 
 	//2021
-	{ title: "Ori and the Will of the Wisps", rating: "5", date: "2021", month: "", genres: "metroidvania,action,adventure", description: "", image: "../assets/images/Games/OriAndTheWillOfTheWisps.gif" },
+	{ title: "Ori and the Will of the Wisps", rating: "5", date: "2021", month: "", genres: "metroidvania,action,adventure", description: "Even more beautiful than the first one, and that was already a high bar !<br>The movement feels incredible once you have all the abilities, and the escape sequences still get my heart rate up.<br>Bring tissues for the story.", image: "../assets/images/Games/OriAndTheWillOfTheWisps.gif" },
 	{ title: "Pokemon Shield", rating: "3", date: "2021", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonShield.webp" },
 	{ title: "Borderland 3", rating: "4", date: "2021", month: "", genres: "fps,action-rpg,co-op,shooter", description: "", image: "../assets/images/Games/Borderlan3.jpg" },
 	{ title: "Ring of Pain", rating: "3", date: "2021", month: "", genres: "roguelike,card-game,indie,turn-based-strategy", description: "", image: "../assets/images/Games/RingOfPain.jpg" },
-	{ title: "Inscryption", rating: "5", date: "2021", month: "", genres: "card-game,roguelike,indie,turn-based-strategy,fantasy,horror", description: "", image: "../assets/images/Games/Inscryption.jpg" },
+	{ title: "Inscryption", rating: "5", date: "2021", month: "", genres: "card-game,roguelike,indie,turn-based-strategy,fantasy,horror", description: "It starts as a card game in a dark cabin, against a creepy guy you can barely see ... and then it becomes something else entirely.<br>I can't say much more without ruining it, and ruining it would be a crime.<br>Just play it and let the game surprise you !", image: "../assets/images/Games/Inscryption.jpg" },
 	{ title: "Gunfire Reborn", rating: "2", date: "2021", month: "", genres: "fps,roguelike,multiplayer,co-op,shooter", description: "", image: "../assets/images/Games/GunfireReborn.jpg" },
 	{ title: "The stanley parable", rating: "4", date: "2021", month: "", genres: "puzzle,adventure,indie,comedy", description: "", image: "../assets/images/Games/TheStanleyParable.jpg" },
 	{ title: "Control", rating: "3", date: "2021", month: "", genres: "action,adventure,sci-fi,narrative", description: "", image: "../assets/images/Games/Control.jpg" },
 	{ title: "Webbed", rating: "3", date: "2021", month: "", genres: "platformer,puzzle,indie,adventure", description: "", image: "../assets/images/Games/Webbed.jpg" },
 
 	// 2020
-	{ title: "Mario Odyssey", rating: "5", date: "2020", month: "", genres: "platformer,adventure", description: "", image: "../assets/images/Games/MarioOdyssey.gif", squareImage: true },
+	{ title: "Mario Odyssey", rating: "5", date: "2020", month: "", genres: "platformer,adventure", description: "Mario throws his hat and suddenly he can be a frog, a t-rex or a chunk of lava.<br>Every kingdom is packed with moons to find and each one brings its own ideas, nothing ever feels recycled.<br>Probably the most fun I've had jumping around in a 3D world !", image: "../assets/images/Games/MarioOdyssey.gif", squareImage: true },
 	{ title: "Pokemon let's go Pikachu", rating: "3", date: "2020", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonLet'sGo.jpg" },
-	{ title: "Ori and the Blind Forest", rating: "5", date: "2020", month: "", genres: "metroidvania,action,adventure", description: "", image: "../assets/images/Games/OriAndTheBlindForest.gif" },
+	{ title: "Ori and the Blind Forest", rating: "5", date: "2020", month: "", genres: "metroidvania,action,adventure", description: "The first ten minutes of this game will wreck you, and then you get to play one of the prettiest metroidvanias out there.<br>The art is stunning, the music is stunning, and the platforming gets genuinely demanding by the end.<br>A must play.", image: "../assets/images/Games/OriAndTheBlindForest.gif" },
 	{ title: "Journey to the Savage Planet", rating: "3", date: "2020", month: "", genres: "exploration,adventure,sci-fi,open-world", description: "", image: "../assets/images/Games/JourneyToTheSavagePlanet.jpg" },
 	{ title: "Minecraft Dungeons", rating: "3", date: "2020", month: "", genres: "action-rpg,multiplayer,co-op,dungeon-crawler", description: "", image: "../assets/images/Games/MinecraftDungeon.jpg" },
 	{ title: "Hades", rating: "3", date: "2020", month: "", genres: "roguelike,action,indie,dungeon-crawler", description: "", image: "../assets/images/Games/Hades.jpg" },
@@ -87,18 +92,18 @@ const gamesData = [
 
 	// 2019
 	{ title: "Dead Cell", rating: "4", date: "2019", month: "", genres: "roguelike,action,metroidvania,dungeon-crawler", description: "", image: "../assets/images/Games/DeadCell.jpg" },
-	{ title: "Mad Max", rating: "5", date: "2019", month: "", genres: "action,open-world,adventure", description: "", image: "../assets/images/Games/MadMax.jpg" },
+	{ title: "Mad Max", rating: "5", date: "2019", month: "", genres: "action,open-world,adventure", description: "Everyone slept on this one and I still don't get why !<br>The car combat is heavy and brutal, upgrading the Magnum Opus piece by piece is really satisfying, and the desert actually feels empty and hostile the way it should.<br>One of my favourite surprises ever.", image: "../assets/images/Games/MadMax.jpg" },
 	{ title: "Little Nightmares", rating: "3", date: "2019", month: "", genres: "horror,adventure", description: "", image: "../assets/images/Games/LittleNightmare.jpg" },
 	{ title: "Apex", rating: "3", date: "2019", month: "", genres: "fps,battle-royale,multiplayer,shooter", description: "", image: "../assets/images/Games/Apex.webp" },
 	{ title: "Subnautica Below Zero", rating: "4", date: "2019", month: "", genres: "survival,exploration,adventure,horror,open-world", description: "", image: "../assets/images/Games/SubnauticaBelowZero.jpg" },
-	{ title: "Noita", rating: "5", date: "2019", month: "", genres: "roguelike,action,physics,indie,replayable", description: "", image: "../assets/images/Games/Noita.gif" },
+	{ title: "Noita", rating: "5", date: "2019", month: "", genres: "roguelike,action,physics,indie,replayable", description: "Every single pixel in this game is simulated, and yes, that means you will kill yourself with your own spells constantly.<br>Building a broken wand and watching an entire level melt is unlike anything else.<br>Brutally hard, completely unfair, and I love it !", image: "../assets/images/Games/Noita.gif" },
 	{ title: "Forager", rating: "2", date: "2019", month: "", genres: "action-rpg,indie,building", description: "", image: "../assets/images/Games/Forager.avif" },
 	{ title: "A Way Out", rating: "3", date: "2019", month: "", genres: "action,co-op,adventure,narrative", description: "", image: "../assets/images/Games/AWayOut.jpg" },
 	{ title: "Celeste", rating: "4", date: "2019", month: "", genres: "platformer,adventure,indie", description: "", image: "../assets/images/Games/Celeste.avif" },
 
 	// 2018
-	{ title: "Besiege", rating: "5", date: "2018", month: "", genres: "sandbox,building,puzzle,physics", description: "", image: "../assets/images/Games/Besiege.gif" },
-	{ title: "Into the breach", rating: "5", date: "2018", month: "", genres: "turn-based,indie,turn-based-strategy", description: "", image: "../assets/images/Games/IntoTheBreach.gif" },
+	{ title: "Besiege", rating: "5", date: "2018", month: "", genres: "sandbox,building,puzzle,physics", description: "Build a medieval war machine out of blocks, wheels and way too many bombs, then watch it fall apart on the way to the objective.<br>Half the fun is solving the level, the other half is the physics failing spectacularly.<br>I lost so many hours in this one !", image: "../assets/images/Games/Besiege.gif" },
+	{ title: "Into the breach", rating: "5", date: "2018", month: "", genres: "turn-based,indie,turn-based-strategy", description: "Giant mechs against giant bugs on a tiny grid, and you can see exactly what the enemy will do next turn.<br>No luck, no excuses, every mistake is yours ... which is what makes a perfect turn feel so good.<br>The best small strategy game I know.", image: "../assets/images/Games/IntoTheBreach.gif" },
 	{ title: "Titanfall 2", rating: "4", date: "2018", month: "", genres: "fps,action,multiplayer,shooter", description: "", image: "../assets/images/Games/Titanfall2.jpg" },
 	{ title: "Xcom 2", rating: "4", date: "2018", month: "", genres: "turn-based,sci-fi,turn-based-strategy", description: "", image: "../assets/images/Games/Xcom2.jpg" },
 	{ title: "Trove", rating: "2", date: "2018", month: "", genres: "rpg,adventure,exploration,building,open-world", description: "", image: "../assets/images/Games/Trove.jpg" },
@@ -106,8 +111,8 @@ const gamesData = [
 
 	// 2017
 	{ title: "Pokemon Sun", rating: "1", date: "2017", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonSun.jpg", squareImage: true },
-	{ title: "Rocket League", rating: "5", date: "2017", month: "", genres: "physics,multiplayer,action,replayable", description: "", image: "../assets/images/Games/RocketLeague.gif" },
-	{ title: "Robocraft (RIP)", rating: "5", date: "2017", month: "", genres: "building,vehicle-combat", description: "", image: "../assets/images/Games/Robocraft.jpg" },
+	{ title: "Rocket League", rating: "5", date: "2017", month: "", genres: "physics,multiplayer,action,replayable", description: "Cars. Playing football. That's it, that's the game.<br>Instantly understandable and completely bottomless once you start learning aerials, and nothing beats scoring off the ceiling while your friends scream.<br>I still come back to it years later !", image: "../assets/images/Games/RocketLeague.gif" },
+	{ title: "Robocraft (RIP)", rating: "5", date: "2017", month: "", genres: "building,vehicle-combat", description: "Build your own robot out of blocks and guns, then take it into battle against other people's creations.<br>Wheels, hover blades, wings ... every match you would run into something you had never seen before.<br>The updates slowly killed it and that still makes me sad, it was such a good idea.", image: "../assets/images/Games/Robocraft.jpg" },
 	{ title: "Crossout", rating: "2", date: "2017", month: "", genres: "building,vehicle-combat,multiplayer", description: "", image: "../assets/images/Games/Crossout.webp" },
 	{ title: "Dreadnaught (RIP)", rating: "4", date: "2017", month: "", genres: "vehicle-combat,space,multiplayer", description: "", image: "../assets/images/Games/Dreadnaught.jpg" },
 
@@ -116,11 +121,11 @@ const gamesData = [
 	{ title: "Castle Crashers", rating: "2", date: "2016", month: "", genres: "action,co-op", description: "", image: "../assets/images/Games/CastleCrashers.jpg" },
 	{ title: "Nuclear Throne", rating: "3", date: "2016", month: "", genres: "roguelike,shooter,indie", description: "", image: "../assets/images/Games/NuclearThrone.jpg" },
 	{ title: "Borderlan The Pre-Sequel", rating: "3", date: "2016", month: "", genres: "fps,action-rpg,co-op,shooter", description: "", image: "../assets/images/Games/BorderlandPreSequel.jpg" },
-	{ title: "Duelyst (RIP)", rating: "5", date: "2016", month: "", genres: "card-game,turn-based,turn-based-strategy,fantasy", description: "", image: "../assets/images/Games/Duelyst.jpg" },
-	{ title: "ARK: Survival Evolved", rating: "5", date: "2016", month: "", genres: "survival,exploration,replayable,co-op,open-world", description: "", image: "../assets/images/Games/ARK.jpg" },
+	{ title: "Duelyst (RIP)", rating: "5", date: "2016", month: "", genres: "card-game,turn-based,turn-based-strategy,fantasy", description: "A card game played on a board where your general actually walks around, so positioning matters as much as your hand.<br>Gorgeous pixel-art, razor sharp mechanics, and no card game has scratched the same itch since.<br>Gone way too early !", image: "../assets/images/Games/Duelyst.jpg" },
+	{ title: "ARK: Survival Evolved", rating: "5", date: "2016", month: "", genres: "survival,exploration,replayable,co-op,open-world", description: "Wake up naked on a beach, punch some trees, and a few hundred hours later you own a base and a small army of dinosaurs.<br>The taming loop is addictive and doing it with friends multiplies everything.<br>Janky as hell, but I keep coming back !", image: "../assets/images/Games/ARK.jpg" },
 
 	// 2015
-	{ title: "The Binding of Isaac", rating: "5", date: "2015", month: "", genres: "roguelike,action,replayable,dungeon-crawler,fantasy,horror", description: "", image: "../assets/images/Games/TheBidingOfIsaac.gif", squareImage: true },
+	{ title: "The Binding of Isaac", rating: "5", date: "2015", month: "", genres: "roguelike,action,replayable,dungeon-crawler,fantasy,horror", description: "Hundreds of items that combine in ways the devs clearly did not always plan, and that's the whole point.<br>Some runs you are a sad kid crying at enemies, some runs you delete the entire screen in one shot.<br>The definition of just one more run !", image: "../assets/images/Games/TheBidingOfIsaac.gif", squareImage: true },
 	{ title: "Super Mario 3D World", rating: "3", date: "2015", month: "", genres: "platformer,co-op", description: "", image: "../assets/images/Games/Mario3DWorld.jpg" },
 	{ title: "Broforce", rating: "3", date: "2015", month: "", genres: "action,platformer,arcade,indie,co-op,comedy", description: "", image: "../assets/images/Games/Broforce.avif" },
 	{ title: "SteamWorld Heist", rating: "3", date: "2015", month: "", genres: "turn-based,indie,turn-based-strategy", description: "", image: "../assets/images/Games/SteamWorldHeist.jpg" },
@@ -129,11 +134,11 @@ const gamesData = [
 	{ title: "PVZ Garden Warfare", rating: "2", date: "2015", month: "", genres: "shooter,action,multiplayer", description: "", image: "../assets/images/Games/PVZGardenWarfare.webp" },
 
 	// 2014
-	{ title: "Portal 2", rating: "5", date: "2014", month: "", genres: "puzzle,physics,co-op,sci-fi", description: "", image: "../assets/images/Games/Portal2.gif" },
+	{ title: "Portal 2", rating: "5", date: "2014", month: "", genres: "puzzle,physics,co-op,sci-fi", description: "Somehow funnier, bigger and smarter than the first one, which was already close to perfect.<br>The writing genuinely made me laugh out loud, and the co-op campaign is a masterpiece of betraying your friend on purpose.<br>Everyone should play this at least once.", image: "../assets/images/Games/Portal2.gif" },
 	{ title: "BioShock", rating: "2", date: "2014", month: "", genres: "fps,action,horror,shooter", description: "", image: "../assets/images/Games/BioShock1.jpg" },
 	{ title: "BioShock 2", rating: "3", date: "2014", month: "", genres: "fps,action,horror,shooter", description: "", image: "../assets/images/Games/BioShock2.jpg" },
 	{ title: "BioShock Infinite", rating: "4", date: "2014", month: "", genres: "fps,action,adventure,shooter", description: "", image: "../assets/images/Games/BioShockInfinite.jpg" },
-	{ title: "Subnautica", rating: "5", date: "2014", month: "", genres: "survival,exploration,adventure,horror,open-world", description: "", image: "../assets/images/Games/Subnautica.gif" },
+	{ title: "Subnautica", rating: "5", date: "2014", month: "", genres: "survival,exploration,adventure,horror,open-world", description: "The one that started it all for me.<br>You crash on an ocean planet with nothing, and every time you build better gear you can go a little deeper ... where it gets a lot darker and a lot louder.<br>No game has ever made me so scared to keep swimming forward !", image: "../assets/images/Games/Subnautica.gif" },
 
 	// 2013
 	{ title: "Portal", rating: "4", date: "2013", month: "", genres: "puzzle,physics,sci-fi", description: "", image: "../assets/images/Games/Portal1.jpg" },
@@ -141,28 +146,28 @@ const gamesData = [
 	{ title: "Skylanders Giant", rating: "3", date: "2013", month: "", genres: "action-rpg,adventure", description: "", image: "../assets/images/Games/SkylandersGiants.png", squareImage: true },
 
 	// 2012
-	{ title: "Minecraft", rating: "5", date: "2012", month: "", genres: "sandbox,building,survival,replayable,co-op,open-world", description: "", image: "../assets/images/Games/Minecraft.gif" },
-	{ title: "Mario and Luigi Bowser's inside", rating: "5", date: "2012", month: "", genres: "rpg,adventure,comedy", description: "", image: "../assets/images/Games/MarioAndLuigiBowsersInside.gif" },
-	{ title: "Mario and Luigi Partners in Time", rating: "5", date: "2012", month: "", genres: "rpg,adventure,platformer", description: "", image: "../assets/images/Games/MarioAndLuigiPartnersInTime.png", squareImage: true },
+	{ title: "Minecraft", rating: "5", date: "2012", month: "", genres: "sandbox,building,survival,replayable,co-op,open-world", description: "What is there left to say about this one ?<br>You can spend an evening building a castle, digging a hole straight to bedrock, or wiring redstone contraptions that barely work, and it's all the same game.<br>Probably the game I've put the most hours into, and I still reinstall it every few years.", image: "../assets/images/Games/Minecraft.gif" },
+	{ title: "Mario and Luigi Bowser's inside", rating: "5", date: "2012", month: "", genres: "rpg,adventure,comedy", description: "You play Mario and Luigi inside Bowser's body while Bowser stomps around outside, and the two layers constantly feed each other.<br>The timed attacks make every fight active instead of just picking options in a menu, and the writing is genuinely funny.<br>One of the best RPGs on the DS !", image: "../assets/images/Games/MarioAndLuigiBowsersInside.gif" },
+	{ title: "Mario and Luigi Partners in Time", rating: "5", date: "2012", month: "", genres: "rpg,adventure,platformer", description: "Four Mario brothers at once, the adults and the babies, each pair on its own buttons.<br>It sounds like a mess but the puzzles built around it are clever, and the timed attacks are as satisfying as ever.<br>Darker than you would expect from a Mario game, too.", image: "../assets/images/Games/MarioAndLuigiPartnersInTime.png", squareImage: true },
 	{ title: "Galaxy Life", rating: "4", date: "2010", month: "", genres: "space,building,multiplayer,sci-fi", description: "", image: "../assets/images/Games/GalaxieLife.jpg" },
 	{ title: "Skylanders", rating: "4", date: "2012", month: "", genres: "action-rpg,adventure,fantasy", description: "", image: "../assets/images/Games/SkylandersSpyroAdventure.webp" },
 
 	// 2011
-	{ title: "Pokemon White", rating: "5", date: "2011", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonWhite.png", squareImage: true },
-	{ title: "Kirby: Squeak Squad", rating: "5", date: "2011", month: "", genres: "platformer,adventure,action,fantasy", description: "", image: "../assets/images/Games/KirbySqueakSquad.gif", squareImage: true },
+	{ title: "Pokemon White", rating: "5", date: "2011", month: "", genres: "rpg,adventure,creature-collection", description: "The one Pokemon game that actually tried to say something, with a villain who has a point and a rival you end up caring about.<br>Nothing but brand new Pokemon until the credits was a bold move, and it paid off.<br>Still my favourite of the whole series !", image: "../assets/images/Games/PokemonWhite.png", squareImage: true },
+	{ title: "Kirby: Squeak Squad", rating: "5", date: "2011", month: "", genres: "platformer,adventure,action,fantasy", description: "Kirby eats things and steals their powers, and being able to store abilities in his stomach to mix them was such a good idea.<br>Not the hardest game in the world, but it's cute, it's smooth and it never wastes your time.<br>Pure comfort game !", image: "../assets/images/Games/KirbySqueakSquad.gif", squareImage: true },
 	{ title: "Super Smash Bros Brawl", rating: "3", date: "2011", month: "", genres: "multiplayer,action", description: "", image: "../assets/images/Games/SuperSmashBrosBrawl.jpg", squareImage: true },
 	{ title: "Super Mario Galaxy 2", rating: "4", date: "2011", month: "", genres: "platformer,space,adventure", description: "", image: "../assets/images/Games/SuperMarioGalaxie2.jpg" },
 
 	// <2010
-	{ title: "Super Mario Galaxy", rating: "5", date: "2010", month: "", genres: "platformer,space,adventure", description: "", image: "../assets/images/Games/SuperMarioGalaxie.gif" },
+	{ title: "Super Mario Galaxy", rating: "5", date: "2010", month: "", genres: "platformer,space,adventure", description: "Running around tiny planets with gravity pulling you in every direction still feels like magic.<br>Add the orchestral soundtrack and you get one of those games where you just stop moving for a bit and listen.<br>Nintendo at the top of their game !", image: "../assets/images/Games/SuperMarioGalaxie.gif" },
 	{ title: "Ricochet Infinity", rating: "2", date: "2010", month: "", genres: "arcade,puzzle,action", description: "", image: "../assets/images/Games/RicochetInfinity.jpg" },
 	{ title: "Plants vs Zombies", rating: "4", date: "2010", month: "", genres: "tower-defense,arcade,puzzle", description: "", image: "../assets/images/Games/PVZ.jpg" },
 	{ title: "Rayman contre les lapins crétins", rating: "2", date: "2010", month: "", genres: "fps,action,comedy", description: "", image: "../assets/images/Games/RaymanContreLapinsCretins.jpg" },
 	{ title: "Pokemon Diamond", rating: "4", date: "2010", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonDiamond.jpg", squareImage: true },
-	{ title: "Pokemon Heartgold", rating: "5", date: "2010", month: "", genres: "rpg,adventure,creature-collection", description: "", image: "../assets/images/Games/PokemonHeartgold.gif" },
+	{ title: "Pokemon Heartgold", rating: "5", date: "2010", month: "", genres: "rpg,adventure,creature-collection", description: "Two regions, sixteen badges, and your Pokemon walking right behind you the whole way.<br>Everything the original did, done properly, and the amount of content left after the credits is still ridiculous.<br>The best remake Pokemon has ever done !", image: "../assets/images/Games/PokemonHeartgold.gif" },
 	{ title: "Revolt", rating: "4", date: "2010", month: "", genres: "racing,arcade", description: "", image: "../assets/images/Games/Revolt.jpg" },
-	{ title: "Mario Kart", rating: "5", date: "2010", month: "", genres: "racing,multiplayer", description: "", image: "../assets/images/Games/MarioKart.gif" },
+	{ title: "Mario Kart", rating: "5", date: "2010", month: "", genres: "racing,multiplayer", description: "The one that ends friendships.<br>You are in first, the finish line is right there, and then you hear the shell coming ...<br>Doesn't matter how many times it happens, we all sit back down for another cup !", image: "../assets/images/Games/MarioKart.gif" },
 	{ title: "Balance", rating: "4", date: "2010", month: "", genres: "puzzle,platformer,physics", description: "", image: "../assets/images/Games/Balance.jpg" },
-	{ title: "New super Mario Bros", rating: "5", date: "2010", month: "", genres: "platformer,adventure", description: "", image: "../assets/images/Games/NewSuperMarioBros.jpg", squareImage: true },
+	{ title: "New super Mario Bros", rating: "5", date: "2010", month: "", genres: "platformer,adventure", description: "Proof that a simple 2D Mario still works perfectly.<br>Tight controls, levels that teach you everything without a single tutorial, and secret exits hidden all over the place.<br>I replayed this one way more times than I should admit !", image: "../assets/images/Games/NewSuperMarioBros.jpg", squareImage: true },
 
 ];

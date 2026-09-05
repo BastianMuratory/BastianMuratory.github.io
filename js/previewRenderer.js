@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function generateStars(rating) {
+  if (rating === 'unranked') return 'Not for me';
   const fullStars = Math.floor(rating);
   const hasHalfStar = rating % 1 !== 0;
   const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);

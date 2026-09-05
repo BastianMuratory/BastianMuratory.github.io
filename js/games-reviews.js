@@ -1,5 +1,10 @@
 // Utility functions
+// Rating value used for games that were tried but never clicked
+const UNRANKED = 'unranked';
+const UNRANKED_LABEL = 'Not for me';
+
 function generateStars(rating) {
+  if (rating === UNRANKED) return UNRANKED_LABEL;
   const fullStars = Math.floor(rating);
   const hasHalfStar = rating % 1 !== 0;
   let starsHtml = '<span style="color: #f08c5d;">★</span>'.repeat(fullStars);
@@ -162,8 +167,13 @@ document.addEventListener('DOMContentLoaded', function() {
       if (selectedYear !== 'all' && cardYear !== selectedYear) return false;
 
       if (selectedRating !== 'all') {
-        const rating = parseFloat(card.getAttribute('data-rating'));
-        if (Math.floor(rating) !== parseInt(selectedRating)) return false;
+        const rawRating = card.getAttribute('data-rating');
+        if (selectedRating === UNRANKED) {
+          if (rawRating !== UNRANKED) return false;
+        } else {
+          if (rawRating === UNRANKED) return false;
+          if (Math.floor(parseFloat(rawRating)) !== parseInt(selectedRating)) return false;
+        }
       }
 
       if (selectedGenres.size > 0) {
@@ -180,11 +190,20 @@ document.addEventListener('DOMContentLoaded', function() {
     filtered.sort((a, b) => {
       const aDate = parseFloat(a.getAttribute('data-year'));
       const bDate = parseFloat(b.getAttribute('data-year'));
-      const aRating = parseFloat(a.getAttribute('data-rating'));
-      const bRating = parseFloat(b.getAttribute('data-rating'));
+      const aRaw = a.getAttribute('data-rating');
+      const bRaw = b.getAttribute('data-rating');
+      const aRating = parseFloat(aRaw);
+      const bRating = parseFloat(bRaw);
 
       if (sortValue === 'date-desc') return bDate - aDate;
       if (sortValue === 'date-asc') return aDate - bDate;
+
+      // Unranked games have no score, so they always sit at the bottom
+      const aUnranked = aRaw === UNRANKED;
+      const bUnranked = bRaw === UNRANKED;
+      if (aUnranked !== bUnranked) return aUnranked ? 1 : -1;
+      if (aUnranked && bUnranked) return 0;
+
       if (sortValue === 'rating-desc') return bRating - aRating;
       if (sortValue === 'rating-asc') return aRating - bRating;
     });
