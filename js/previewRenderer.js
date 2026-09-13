@@ -26,6 +26,10 @@ function generateStars(rating) {
   return '★'.repeat(fullStars) + (hasHalfStar ? '☆' : '') + '☆'.repeat(emptyStars);
 }
 
+function replayedSticker(game) {
+  return game.replayed ? '<span class="badge-replayed ms-2">Replayed</span>' : '';
+}
+
 function capitalizeGenre(genre) {
   return genre
     .split('-')
@@ -100,6 +104,7 @@ function renderGamesPreview() {
               <h5 class="card-title mb-0">${game.title}</h5>
               <span class="badge text-bg-warning">${stars}</span>
               <small class="text-muted ms-2">${month}</small>
+              ${replayedSticker(game)}
             </div>
             <p class="card-text small">${game.description || 'Jeu intéressant'}</p>
             <div class="d-flex gap-2 flex-wrap">

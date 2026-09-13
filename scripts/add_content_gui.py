@@ -255,9 +255,12 @@ class App(tk.Tk):
         self.game_square = tk.BooleanVar()
         ttk.Checkbutton(tab, text="Square image (shown smaller, centered)",
                         variable=self.game_square).grid(row=7, column=1, sticky="w", padx=8)
+        self.game_replayed = tk.BooleanVar()
+        ttk.Checkbutton(tab, text="Replayed (adds the \u201cReplayed\u201d sticker on the card)",
+                        variable=self.game_replayed).grid(row=8, column=1, sticky="w", padx=8)
 
         ttk.Button(tab, text="Add game review", command=self.save_game).grid(
-            row=8, column=1, pady=10)
+            row=9, column=1, pady=10)
 
     def pick_game_image(self) -> None:
         chosen = filedialog.askopenfilename(
@@ -284,8 +287,11 @@ class App(tk.Tk):
             f"date: {js_str(year)}",
             f"month: {js_str(self.game_month.get())}",
             f"genres: {js_str(genres)}",
-            f"description: {js_str(self.game_description.get(), multiline=True)}",
         ]
+        if self.game_replayed.get():
+            fields.append("replayed: true")
+        fields.append(
+            f"description: {js_str(self.game_description.get(), multiline=True)}")
         if self.game_image.get():
             self.set_status("Copying image…")
             fields.append(f"image: {js_str(copy_game_image(Path(self.game_image.get())))}")
@@ -299,6 +305,7 @@ class App(tk.Tk):
             self.game_description.clear()
             self.game_image.set("")
             self.game_square.set(False)
+            self.game_replayed.set(False)
 
         self.confirm_and_write(entry, lambda: prepend_game_entry(entry, year), clear)
 

@@ -2,6 +2,13 @@
 // Rating value used for games that were tried but never clicked
 const UNRANKED = 'unranked';
 const UNRANKED_LABEL = 'Not for me';
+// Marker used for games that were played again, the rating stays the same
+const REPLAYED = 'replayed';
+const REPLAYED_LABEL = 'Replayed';
+
+function replayedSticker(game) {
+  return game.replayed ? `<span class="badge-replayed ms-2">${REPLAYED_LABEL}</span>` : '';
+}
 
 function generateStars(rating) {
   if (rating === UNRANKED) return UNRANKED_LABEL;
@@ -49,6 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
     card.setAttribute('data-genres', game.genres);
     card.setAttribute('data-rating', game.rating);
     card.setAttribute('data-year', game.date);
+    card.setAttribute('data-replayed', game.replayed ? 'true' : 'false');
 
     const stars = generateStars(game.rating);
     const month = game.month ? new Date(game.date + '-' + game.month + '-01').toLocaleString('en-US', { month: 'short', year: 'numeric' }) : game.date;
@@ -68,6 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h5 class="card-title d-inline mb-0">${game.title}</h5>
                 <span class="badge ms-2" style="background-color: transparent; border: 2px solid #f08c5d; color: inherit;">${stars}</span>
                 <small class="text-muted ms-2">${month}</small>
+                ${replayedSticker(game)}
               </div>
               <p class="card-text mt-3">${game.description || 'Jeu intéressant'}</p>
               <div class="d-flex gap-2 flex-wrap">
@@ -168,7 +177,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (selectedRating !== 'all') {
         const rawRating = card.getAttribute('data-rating');
-        if (selectedRating === UNRANKED) {
+        if (selectedRating === REPLAYED) {
+          if (card.getAttribute('data-replayed') !== 'true') return false;
+        } else if (selectedRating === UNRANKED) {
           if (rawRating !== UNRANKED) return false;
         } else {
           if (rawRating === UNRANKED) return false;
