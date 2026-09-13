@@ -1,0 +1,444 @@
+/* ============================================================
+   PROJECT CANVAS — shared by the public viewer and the editor
+   Every node lives in "world" coordinates inside .cm-world,
+   which is the only element that gets transformed.
+   ============================================================ */
+
+:root {
+  --cm-paper: #f5ede3;
+  --cm-dot: rgba(45, 37, 32, 0.16);
+  --cm-node-bg: #ffffff;
+  --cm-node-border: #e3d8cb;
+  --cm-arrow: #4a9fb5;
+}
+
+/* ---------- viewport ---------- */
+
+.cm-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--cm-paper);
+  background-image: radial-gradient(var(--cm-dot) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+  cursor: grab;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cm-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.cm-viewport.is-panning .cm-node {
+  pointer-events: none;
+}
+
+.cm-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* The edge layer is a zero-size SVG at the world origin; overflow:visible
+   lets it paint anywhere, including negative coordinates. */
+.cm-edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cm-edges--labels { z-index: 4; }
+
+.cm-edges path.cm-edge-hit {
+  stroke: transparent;
+  stroke-width: 18;
+  fill: none;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.cm-edges text {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  fill: #6b6b6b;
+  paint-order: stroke;
+  stroke: var(--cm-paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  user-select: none;
+}
+
+/* ---------- nodes ---------- */
+
+.cm-node {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.cm-node--group {
+  z-index: 0;
+}
+
+/* text + link cards */
+.cm-node--text .cm-body,
+.cm-node--link .cm-body {
+  background: var(--cm-node-bg);
+  border: 1px solid var(--cm-node-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(45, 37, 32, 0.07);
+  height: 100%;
+  overflow: hidden;
+}
+
+.cm-node--text .cm-body {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4a423b;
+}
+
+.cm-node--text .cm-body > *:first-child { margin-top: 0; }
+.cm-node--text .cm-body > *:last-child { margin-bottom: 0; }
+
+.cm-node--text h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2d2520;
+  margin: 0 0 8px;
+}
+
+.cm-node--text ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.cm-node--text li { margin-bottom: 4px; }
+
+.cm-node--text code {
+  background: #f0e7dc;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+  color: #b35a33;
+}
+
+.cm-node--text a,
+.cm-node--note a { color: #d97757; }
+
+/* headline */
+.cm-node--title .cm-body {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #2d2520;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.cm-node--title .cm-kicker {
+  display: block;
+  font-size: 0.32em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f08c5d;
+  margin-bottom: 0.35em;
+}
+
+/* image */
+.cm-node--image .cm-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--cm-node-border);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(45, 37, 32, 0.1);
+  overflow: hidden;
+}
+
+.cm-node--image.is-plain .cm-body {
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.cm-node--image img {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: #ece2d6;
+  pointer-events: none;
+}
+
+.cm-node--image.is-contain img { object-fit: contain; }
+
+.cm-node--image figcaption {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  color: #8a8078;
+  text-align: center;
+  padding-top: 8px;
+  line-height: 1.4;
+}
+
+/* video */
+.cm-node--video .cm-body {
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--cm-node-border);
+  box-shadow: 0 6px 18px rgba(45, 37, 32, 0.1);
+  background: #1c1713;
+}
+
+.cm-node--video iframe,
+.cm-node--video video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* sticky note */
+.cm-node--note .cm-body {
+  height: 100%;
+  padding: 16px 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #4a423b;
+  background: #ffe9a8;
+  border-radius: 3px;
+  box-shadow: 2px 4px 12px rgba(45, 37, 32, 0.16);
+  overflow: hidden;
+}
+
+.cm-node--note.tone-pink .cm-body { background: #ffd4c4; }
+.cm-node--note.tone-blue .cm-body { background: #c9e6ef; }
+.cm-node--note.tone-green .cm-body { background: #d4e8c4; }
+.cm-node--note.tone-lilac .cm-body { background: #e0d6f0; }
+
+/* link chip */
+.cm-node--link .cm-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #d97757;
+  text-decoration: none;
+  border: 2px solid #f08c5d;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.cm-node--link a.cm-body:hover {
+  background: rgba(240, 140, 93, 0.1);
+  transform: translateY(-2px);
+}
+
+/* group frame */
+.cm-node--group .cm-body {
+  height: 100%;
+  border: 2px dashed rgba(74, 159, 181, 0.55);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.cm-node--group .cm-group-label {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  background: var(--cm-paper);
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a9fb5;
+}
+
+/* ---------- viewer chrome ---------- */
+
+.cm-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 20;
+}
+
+.cm-controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--cm-node-border);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  color: #2d2520;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.1);
+  transition: all 160ms ease;
+}
+
+.cm-controls button:hover {
+  background: #f08c5d;
+  border-color: #f08c5d;
+  color: #fff;
+}
+
+.cm-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--cm-node-border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: #6b6b6b;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+.cm-hint.is-gone { opacity: 0; }
+
+/* ---------- linear fallback (mobile / accessibility) ---------- */
+
+.cm-outline {
+  display: none;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.cm-stage.is-outline .cm-viewport,
+.cm-stage.is-outline .cm-hint { display: none; }
+
+/* In reading mode only the "back to the canvas" button stays, pinned
+   to the screen so it is reachable however far you have scrolled. */
+.cm-stage.is-outline .cm-controls { position: fixed; right: 14px; bottom: 14px; }
+.cm-stage.is-outline .cm-controls button:not([data-cm-action="outline"]) {
+  display: none;
+}
+
+.cm-stage.is-outline .cm-outline { display: block; }
+
+.cm-outline-item { margin-bottom: 28px; }
+.cm-outline-item h2 { font-size: 26px; font-weight: 700; color: #2d2520; margin: 0 0 10px; }
+.cm-outline-item img { width: 100%; border-radius: 12px; margin-bottom: 8px; }
+.cm-outline-item figcaption,
+.cm-outline-item .cm-outline-caption { font-size: 13px; color: #8a8078; }
+.cm-outline-item p { font-size: 15.5px; line-height: 1.7; color: #4a423b; margin: 0 0 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-world { transition: none !important; }
+}
+
+/* ============================================================
+   Project canvas PAGE chrome — the strip above the canvas on
+   pages/projects/<slug>.html
+   ============================================================ */
+
+body.project-canvas-body { overflow: hidden; }
+
+.project-head {
+  background: #fff;
+  border-bottom: 1px solid var(--cm-node-border);
+  padding: 14px 40px 16px;
+}
+
+.project-back {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a8078;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.project-back:hover { color: #f08c5d; }
+
+.project-head-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.project-head h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #2d2520;
+}
+
+.project-head p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: #6b6b6b;
+  max-width: 70ch;
+}
+
+.tech-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.tech-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-bg-neutral, #e8dfd7);
+  color: #5a4f45;
+  white-space: nowrap;
+}
+
+.project-stage {
+  position: relative;
+  height: calc(100vh - 57px - 108px);
+  min-height: 380px;
+}
+
+/* The canvas locks scrolling; the linear reading view gives it back. */
+body.project-canvas-body.is-outline-mode { overflow: auto; }
+
+.cm-stage.is-outline { height: auto; }
+
+@media (max-width: 768px) {
+  .project-head { padding: 12px 20px 14px; }
+  .project-head h1 { font-size: 22px; }
+  .project-stage { height: calc(100vh - 53px - 120px); }
+}

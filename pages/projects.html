@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/utilities.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/projects-page.css">
 
     <script defer src="../js/data/projectsData.js"></script>
     <script defer src="../js/projects.js"></script>
@@ -39,8 +40,7 @@
       <!-- PAGE HEADER -->
       <section id="page-header">
         <h1 class="main-title">My Projects</h1>
-        <p class="body-text">Explore my professional, personal and academic projects</p>
-        <p class="body-text">🚧 This page is in construction come back later 🚧</p>
+        <p class="body-text">Every project opens as a canvas you can drag around and zoom into &mdash; sketches, photos, notes and the odd dead end, laid out the way I actually thought about them.</p>
       </section>
 
       <!-- FILTER CONTROLS -->
@@ -48,16 +48,16 @@
         <div class="d-flex align-items-center gap-2 mb-3">
           <h3 class="h5 mb-0">Looking for specific skill:</h3>
           <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse" aria-expanded="false" aria-controls="filterCollapse">
-            <span id="filter-toggle-text">Show Filters</span> 
+            <span id="filter-toggle-text">Show Filters</span>
             <svg width="16" height="16" fill="currentColor" class="ms-1" viewBox="0 0 16 16">
               <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
             </svg>
           </button>
         </div>
-        
+
         <div class="collapse" id="filterCollapse">
           <div class="d-flex gap-2 flex-wrap" id="feature-filters">
-            <button class="btn btn-outline-primary btn-sm active" data-filter="all">All</button>
+            <button class="btn btn-outline-primary btn-sm active" type="button" data-filter="all">All</button>
             <!-- Buttons will be generated dynamically -->
           </div>
         </div>
@@ -66,7 +66,7 @@
       <!-- PROFESSIONAL PROJECTS -->
       <section class="mb-5">
         <h2 class="section-title mb-3">Professional Projects</h2>
-        <div id="professional-projects" class="row g-4">
+        <div id="professional-projects" class="project-grid">
           <!-- Dynamically rendered -->
         </div>
       </section>
@@ -74,7 +74,7 @@
       <!-- PERSONAL PROJECTS -->
       <section class="mb-5">
         <h2 class="section-title mb-3">Personal Projects</h2>
-        <div id="personal-projects" class="row g-4">
+        <div id="personal-projects" class="project-grid">
           <!-- Dynamically rendered -->
         </div>
       </section>
@@ -82,7 +82,7 @@
       <!-- SCHOOL PROJECTS -->
       <section>
         <h2 class="section-title mb-3">Academic Projects</h2>
-        <div id="academic-projects" class="row g-4">
+        <div id="academic-projects" class="project-grid">
           <!-- Dynamically rendered -->
         </div>
       </section>

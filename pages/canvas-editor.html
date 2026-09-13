@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/images/me600.png" />
+  <title>Canvas Editor - Bastian Muratory</title>
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="../css/canvas.css">
+  <link rel="stylesheet" href="../css/canvas-editor.css">
+
+  <script defer src="../js/canvas/renderer.js"></script>
+  <script defer src="../js/canvas/editor.js"></script>
+</head>
+<body class="ce-body">
+
+  <div class="ce-app">
+
+    <!-- ---------- top bar ---------- -->
+    <header class="ce-bar">
+      <div class="ce-brand">Canvas Editor<small>project pages</small></div>
+
+      <input class="ce-slug" type="text" value="project" spellcheck="false"
+             title="File name — becomes pages/projects/<slug>.html">
+
+      <button class="ce-btn" id="ce-new" type="button">New</button>
+      <button class="ce-btn" id="ce-open" type="button" title="Open a .canvas.json or an exported project page">Open…</button>
+      <input type="file" id="ce-file" accept=".json,.html,.htm" hidden>
+
+      <button class="ce-btn" id="ce-undo" type="button" title="Ctrl+Z">↶</button>
+      <button class="ce-btn" id="ce-redo" type="button" title="Ctrl+Y">↷</button>
+      <button class="ce-btn" id="ce-fit" type="button" title="Fit to screen (0)">⤢ Fit</button>
+
+      <div class="ce-spacer"></div>
+
+      <div class="ce-status"></div>
+      <button class="ce-btn" id="ce-json" type="button" title="Just the canvas data">JSON</button>
+      <button class="ce-btn ce-btn--primary" id="ce-export" type="button" title="Ctrl+S">Export page</button>
+    </header>
+
+    <!-- ---------- left tool rail ---------- -->
+    <nav class="ce-tools">
+      <button class="ce-tool" data-add="title" type="button" title="Big headline">
+        H<span>Title</span>
+      </button>
+      <button class="ce-tool" data-add="text" type="button" title="Text card">
+        ¶<span>Text</span>
+      </button>
+      <button class="ce-tool" data-add="note" type="button" title="Sticky note">
+        ▮<span>Note</span>
+      </button>
+      <button class="ce-tool" data-add="image" type="button" title="Image (or just drop a file on the canvas)">
+        ▣<span>Image</span>
+      </button>
+      <button class="ce-tool" data-add="video" type="button" title="YouTube or local video">
+        ▶<span>Video</span>
+      </button>
+      <button class="ce-tool" data-add="link" type="button" title="Link chip">
+        ↗<span>Link</span>
+      </button>
+      <button class="ce-tool" data-add="group" type="button" title="Labelled frame behind other cards">
+        ⬚<span>Group</span>
+      </button>
+
+      <div class="ce-rule"></div>
+
+      <button class="ce-tool" id="ce-snap" type="button" title="Snap to a 10px grid">
+        ⊞<span>Snap</span>
+      </button>
+    </nav>
+
+    <!-- ---------- canvas ---------- -->
+    <main class="ce-stage">
+      <div class="cm-viewport"></div>
+      <div class="ce-zoomlabel">100%</div>
+    </main>
+
+    <!-- ---------- inspector ---------- -->
+    <aside class="ce-panel"></aside>
+
+  </div>
+
+</body>
+</html>

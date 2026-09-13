@@ -1,0 +1,144 @@
+/* ============================================================
+   Project cards grid — each card is a summary that opens the
+   project's canvas page.
+   ============================================================ */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--color-bg-neutral);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 10px rgba(45, 37, 32, 0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  position: relative;
+}
+
+a.project-card:hover,
+a.project-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(45, 37, 32, 0.14);
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-bg-neutral);
+  overflow: hidden;
+}
+
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 400ms ease;
+}
+
+a.project-card:hover .project-card__media img { transform: scale(1.04); }
+
+/* Fallback pattern when a project has no picture yet */
+.project-card__media--empty {
+  background-image:
+    radial-gradient(rgba(45, 37, 32, 0.14) 1.4px, transparent 1.4px);
+  background-size: 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  color: rgba(45, 37, 32, 0.22);
+}
+
+.project-card__period {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5a4f45;
+}
+
+.project-card__body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.project-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--color-text-dark);
+}
+
+.project-card__desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.project-card__tech {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.project-card__tech .tech-chip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--color-bg-neutral);
+  color: #5a4f45;
+}
+
+.project-card__cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: 2px;
+}
+
+.project-card__cta span { transition: transform 220ms ease; }
+a.project-card:hover .project-card__cta span { transform: translateX(4px); }
+
+.project-card--soon { opacity: 0.82; }
+.project-card--soon .project-card__cta { color: #9a8f85; }
+
+.project-empty {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  padding: 18px;
+  border: 2px dashed var(--color-bg-neutral);
+  border-radius: 14px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .project-grid { grid-template-columns: 1fr; gap: 18px; }
+}

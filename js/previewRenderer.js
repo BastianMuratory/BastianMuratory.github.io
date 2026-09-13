@@ -37,29 +37,54 @@ function capitalizeGenre(genre) {
     .join(' ');
 }
 
+function escHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Same card as pages/projects.html, with paths rebased for the home page.
 function renderProjectsPreview() {
   const container = document.getElementById('projects-preview-container');
   if (!container) return;
 
-  // Show last N projects
-  const preview = projectsData.slice(-PREVIEW_CONFIG.projectsCount);
+  // Newest first, and only projects that actually have a canvas page.
+  const withPages = projectsData.filter(project => project.page);
+  const pool = withPages.length ? withPages : projectsData;
+  const preview = pool.slice(-PREVIEW_CONFIG.projectsCount).reverse();
 
-  container.innerHTML = preview.map(project => `
-    <div class="col-12">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-start mb-2">
-            <h5 class="card-title mb-0">${project.title}</h5>
-            <span class="badge text-bg-info">${project.period}</span>
-          </div>
-          <p class="card-text small">${project.description}</p>
-          <div class="d-flex gap-2 flex-wrap mt-2">
-            ${project.tags.split(',').map(tag => `<span class="badge text-bg-light">${capitalizeGenre(tag)}</span>`).join('')}
-          </div>
+  container.innerHTML = preview.map(project => {
+    const hasPage = !!project.page;
+    const tech = (project.tech && project.tech.length
+      ? project.tech
+      : (project.tags || '').split(',').map(t => capitalizeGenre(t.trim()))
+    ).filter(Boolean);
+
+    const media = project.image
+      ? `<div class="project-card__media">
+           <img src="${escHtml(adjustImagePath(project.image))}" alt="${escHtml(project.title)}" loading="lazy">
+           <span class="project-card__period">${escHtml(project.period)}</span>
+         </div>`
+      : `<div class="project-card__media project-card__media--empty">✎
+           <span class="project-card__period">${escHtml(project.period)}</span>
+         </div>`;
+
+    const body = `
+      <div class="project-card__body">
+        <h3 class="project-card__title">${escHtml(project.title)}</h3>
+        <p class="project-card__desc">${escHtml(project.description)}</p>
+        <div class="project-card__tech">
+          ${tech.map(t => `<span class="tech-chip">${escHtml(t)}</span>`).join('')}
         </div>
-      </div>
-    </div>
-  `).join('');
+        <div class="project-card__cta">
+          ${hasPage ? 'Explore the canvas <span>→</span>' : 'Write-up coming soon'}
+        </div>
+      </div>`;
+
+    return hasPage
+      ? `<a class="project-card" href="./pages/${escHtml(project.page)}">${media}${body}</a>`
+      : `<div class="project-card project-card--soon">${media}${body}</div>`;
+  }).join('');
 }
 
 function renderOrigamiPreview() {
