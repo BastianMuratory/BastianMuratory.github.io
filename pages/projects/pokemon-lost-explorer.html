@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../../assets/images/me600.png" />
+  <title>Pokémon Lost Explorer - Bastian Muratory</title>
+  <meta name="description" content="A Pokémon fangame played like Into the Breach, with adventure books anyone can write" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/canvas.css">
+
+  <script defer src="../../js/canvas/renderer.js"></script>
+  <script defer src="../../js/canvas/viewer.js"></script>
+</head>
+<body class="project-canvas-body">
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="../../index.html" class="button button-secondary">Home</a>
+    </div>
+    <div class="navbar-center">
+      <a href="../projects.html">Projects</a>
+      <a href="../origami.html">Origami</a>
+      <a href="../games-reviews.html">Games</a>
+      <a href="../tools.html">Tools</a>
+    </div>
+    <div class="navbar-right">
+      <a href="mailto:bastian.muratory@gmail.com" class="button button-secondary">Contact Me</a>
+    </div>
+  </nav>
+
+  <header class="project-head">
+    <a class="project-back" href="../projects.html">← All projects</a>
+    <div class="project-head-main">
+      <div>
+        <h1>Pokémon Lost Explorer</h1>
+        <p>A Pokémon fangame played like Into the Breach, with adventure books anyone can write</p>
+      </div>
+      <div class="tech-chips">
+          <span class="tech-chip">Godot 4.4</span>
+          <span class="tech-chip">GDScript</span>
+          <span class="tech-chip">JSON data</span>
+          <span class="tech-chip">Python</span>
+          <span class="tech-chip">Android</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="cm-stage project-stage" data-base="../../">
+    <div class="cm-viewport"></div>
+    <div class="cm-hint">Drag to move · scroll to zoom · double-click to zoom in</div>
+    <div class="cm-controls">
+      <button type="button" data-cm-action="in" title="Zoom in">+</button>
+      <button type="button" data-cm-action="out" title="Zoom out">−</button>
+      <button type="button" data-cm-action="fit" title="Fit to screen">⤢</button>
+      <button type="button" data-cm-action="outline" title="Read as a list">☰</button>
+    </div>
+    <div class="cm-outline"></div>
+  </div>
+
+  <script type="application/json" id="canvas-data">
+{
+  "title": "Pokémon Lost Explorer",
+  "subtitle": "A Pokémon fangame played like Into the Breach, with adventure books anyone can write",
+  "tech": [
+    "Godot 4.4",
+    "GDScript",
+    "JSON data",
+    "Python",
+    "Android"
+  ],
+  "nodes": [
+    {
+      "id": "t1",
+      "type": "title",
+      "x": -40,
+      "y": -120,
+      "w": 700,
+      "h": 170,
+      "text": "Pokémon Lost Explorer",
+      "kicker": "2026 · personal project · Godot 4.4 · Android & desktop",
+      "size": 52
+    },
+    {
+      "id": "p1",
+      "type": "text",
+      "x": -40,
+      "y": 90,
+      "w": 360,
+      "h": 250,
+      "text": "### Into the Breach, with Pokémon\nSmall isometric boards, enemy attacks shown **before** they land, pushes into pits and into water, walks you can undo until you act. Short missions on small islands, built for a phone in landscape as much as for a desktop."
+    },
+    {
+      "id": "hero",
+      "type": "image",
+      "x": 360,
+      "y": 80,
+      "w": 620,
+      "h": 385,
+      "src": "assets/images/Projects/lost-explorer-battle.jpg",
+      "caption": "A player turn: Ditto, as Charmeleon, aims Ember. Red tiles are the enemy attacks already announced.",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "rules",
+      "type": "note",
+      "x": 1020,
+      "y": 80,
+      "w": 300,
+      "h": 300,
+      "rotate": -1.5,
+      "tone": "yellow",
+      "text": "**Five rules that hold everywhere**\n- Content and numbers live in `data/`, never in code\n- Ids are English, snake_case and stable\n- The validator is your friend\n- Definitions are read-only in game\n- One path for preview, execution and AI"
+    },
+    {
+      "id": "nums",
+      "type": "text",
+      "x": 1350,
+      "y": 80,
+      "w": 290,
+      "h": 230,
+      "text": "### By the numbers\n- 400+ GDScript files, 24 scenes\n- 35+ JSON data files\n- 130+ headless test scripts\n- 127 commits since 30 Sep 2026\n- every UI built in code"
+    },
+    {
+      "id": "story",
+      "type": "text",
+      "x": 1020,
+      "y": 410,
+      "w": 620,
+      "h": 160,
+      "text": "### The shipped book\nYou play **Métamorph**, a Ditto who takes the form of the Pokémon it remembers, with up to two helpers from its camp, across the islands of a cracked world — then on expeditions from island to island at the team's level."
+    },
+    {
+      "id": "tool",
+      "type": "text",
+      "x": 1680,
+      "y": 80,
+      "w": 560,
+      "h": 200,
+      "text": "### Tooling & phones\nPython: `import_spritecollab.py`, `build_mobile_pack.py` (one `.pack` per species for Android), `serve_docs.py`. Headless Godot: a smoke test, a parse check, upgrade coverage, a fit test that no overlay sits off a 1280×720 screen."
+    },
+    {
+      "id": "legal",
+      "type": "note",
+      "x": 1680,
+      "y": 320,
+      "w": 330,
+      "h": 190,
+      "rotate": 1.5,
+      "tone": "pink",
+      "text": "A fan game, free and not for sale. Pokémon belongs to Nintendo, Game Freak and The Pokémon Company; sprites and portraits are the community-made PMD SpriteCollab set."
+    },
+    {
+      "id": "menu",
+      "type": "image",
+      "x": 2030,
+      "y": 320,
+      "w": 390,
+      "h": 215,
+      "src": "assets/images/Projects/lost-explorer-menu.jpg",
+      "caption": "The main menu: play, make, the wiki, the Pokédex, the tools",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "g1",
+      "type": "group",
+      "x": -90,
+      "y": 600,
+      "w": 1110,
+      "h": 590,
+      "label": "Architecture · three layers of data"
+    },
+    {
+      "id": "a1",
+      "type": "text",
+      "x": -50,
+      "y": 665,
+      "w": 290,
+      "h": 250,
+      "text": "### data/ — the content\nPokémon, attacks, biomes, weather, bosses, the tuning numbers in `balance.json`, the story as an adventure book. Every file starts with a `_help` key."
+    },
+    {
+      "id": "a2",
+      "type": "text",
+      "x": 300,
+      "y": 665,
+      "w": 290,
+      "h": 250,
+      "text": "### Definitions\n`Registry` reads every file once; `GameData` builds one object per entry: `TileDef`, `MoveDef`, `FamilyDef`, `BiomeDef`…\n\nShared, and never changed in game."
+    },
+    {
+      "id": "a3",
+      "type": "text",
+      "x": 650,
+      "y": 665,
+      "w": 320,
+      "h": 250,
+      "text": "### Run state → a battle\n`PokemonState`, `RunState`, `Profile`: one save per book. A battle plays one `MissionSpec`, resolved before it starts — it never reads a map file itself."
+    },
+    {
+      "id": "a4",
+      "type": "note",
+      "x": -50,
+      "y": 955,
+      "w": 290,
+      "h": 180,
+      "tone": "blue",
+      "text": "Run the game from the Godot editor and every mistake in `data/` prints a `DataValidator` warning; the tests fail on any of them."
+    },
+    {
+      "id": "a5",
+      "type": "image",
+      "x": 300,
+      "y": 945,
+      "w": 420,
+      "h": 230,
+      "src": "assets/images/Projects/lost-explorer-data-editor.jpg",
+      "caption": "The data editor: every JSON file, field by field, with the validator's findings",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "a6",
+      "type": "text",
+      "x": 750,
+      "y": 945,
+      "w": 220,
+      "h": 230,
+      "text": "### Extension points\nA wiki recipe for each kind of change: a new attack shape, effect verb, status rule, tile, objective, story command."
+    },
+    {
+      "id": "g2",
+      "type": "group",
+      "x": 1060,
+      "y": 600,
+      "w": 1360,
+      "h": 590,
+      "label": "A battle turn · TurnController"
+    },
+    {
+      "id": "b1",
+      "type": "text",
+      "x": 1100,
+      "y": 665,
+      "w": 290,
+      "h": 220,
+      "text": "### Enemy phase\nEach enemy walks and **telegraphs** its attack: a red tile and an arrow. Weather and hazards mark what they will hit; the next wave is announced."
+    },
+    {
+      "id": "b2",
+      "type": "text",
+      "x": 1430,
+      "y": 665,
+      "w": 290,
+      "h": 220,
+      "text": "### Player turn\nMove (blue tiles), then act: an attack with PP, a held item, a berry, Harvest. **Undo move** takes back the walks since the last action."
+    },
+    {
+      "id": "b3",
+      "type": "text",
+      "x": 1430,
+      "y": 945,
+      "w": 290,
+      "h": 220,
+      "text": "### End of turn\nThe `END_STEPS`, in order: the announced attacks land on whatever stands there *now*, then hazards, weather, tiles, statuses, spawns — and the end check."
+    },
+    {
+      "id": "b4",
+      "type": "text",
+      "x": 1760,
+      "y": 665,
+      "w": 290,
+      "h": 220,
+      "text": "### Everything listens\n`BattleEvents` is the hook bus. Mission, Turn, Environment, Input, Overlay and HUD controllers share one `BattleContext`."
+    },
+    {
+      "id": "b6",
+      "type": "text",
+      "x": 1760,
+      "y": 945,
+      "w": 290,
+      "h": 220,
+      "text": "### The enemy AI\n`EnemyAI` scores every aim `attack_options()` offers through the same plan the preview draws, so a new attack kind needs no AI work."
+    },
+    {
+      "id": "b5",
+      "type": "text",
+      "x": 2090,
+      "y": 665,
+      "w": 290,
+      "h": 220,
+      "text": "### One path for an attack\n`AttackShapes` is pure geometry shared by the preview, the AI and the execution; `EffectEngine` runs the effects written in data."
+    },
+    {
+      "id": "b7",
+      "type": "note",
+      "x": 2090,
+      "y": 955,
+      "w": 290,
+      "h": 180,
+      "tone": "lilac",
+      "text": "Deterministic: every random draw comes from a seeded `BattleRng` stream (map, env, ai, loot, mission, boss), so a battle replays."
+    },
+    {
+      "id": "g3",
+      "type": "group",
+      "x": -90,
+      "y": 1240,
+      "w": 1110,
+      "h": 640,
+      "label": "Progression · the loop between missions"
+    },
+    {
+      "id": "c1",
+      "type": "text",
+      "x": -50,
+      "y": 1305,
+      "w": 300,
+      "h": 240,
+      "text": "### The camp\nEvery Pokémon you help joins for good and grows a permanent **meta-level** from the foes its team defeats: a stat, an attack unlocked, an evolution on the board. Vivariums, an inventory, a shared Pokédex."
+    },
+    {
+      "id": "c2",
+      "type": "text",
+      "x": 310,
+      "y": 1305,
+      "w": 300,
+      "h": 240,
+      "text": "### A run\nA team of three: Métamorph wearing a form from its memory box, plus up to two helpers. Islands of a handful of missions each, a boss now and then, and expeditions once the camp is strong."
+    },
+    {
+      "id": "c7",
+      "type": "text",
+      "x": -50,
+      "y": 1620,
+      "w": 300,
+      "h": 210,
+      "text": "### Run end\nThe meta-XP of the run, a vivarium per biome explored; what the run found goes to the camp's inventory — plates are lost."
+    },
+    {
+      "id": "c3",
+      "type": "text",
+      "x": 310,
+      "y": 1620,
+      "w": 300,
+      "h": 210,
+      "text": "### The hub\nA **Heart Scale** teaches an attack, **plates** from bosses, cooking pots turn the ingredients foes drop into soups and upgrades, a rescued Pokémon may join."
+    },
+    {
+      "id": "c4",
+      "type": "image",
+      "x": 650,
+      "y": 1305,
+      "w": 320,
+      "h": 185,
+      "src": "assets/images/Projects/lost-explorer-hub.jpg",
+      "caption": "The run hub: TEAM · COOKING · INVENTORY",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "c5",
+      "type": "image",
+      "x": 650,
+      "y": 1515,
+      "w": 320,
+      "h": 185,
+      "src": "assets/images/Projects/lost-explorer-camp.jpg",
+      "caption": "The camp's vivariums, one per biome explored",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "c6",
+      "type": "note",
+      "x": 650,
+      "y": 1712,
+      "w": 320,
+      "h": 154,
+      "tone": "green",
+      "text": "Kept for good: meta-levels, luck, vivariums, the camp's inventory. One run only: the team's attacks, soups, plates, gear."
+    },
+    {
+      "id": "g4",
+      "type": "group",
+      "x": 1060,
+      "y": 1240,
+      "w": 1360,
+      "h": 640,
+      "label": "Adventure books · made and shared in the game"
+    },
+    {
+      "id": "d1",
+      "type": "text",
+      "x": 1100,
+      "y": 1305,
+      "w": 320,
+      "h": 240,
+      "text": "### Adventure books\nA book is a story told page by page: **dialogues** as slideshows over its pictures, **explorations** as runs of islands. Every book has its own save and its own camp. The game ships one; anyone can write another."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "x": 1480,
+      "y": 1305,
+      "w": 340,
+      "h": 240,
+      "text": "### Made in the game\nAdventure editor, book designer, map / level / story editors, a lineage editor, Playtest. **Export** checks the book and writes one `.adv` file; **Import** installs it on another PC or a phone."
+    },
+    {
+      "id": "d5",
+      "type": "image",
+      "x": 1860,
+      "y": 1305,
+      "w": 480,
+      "h": 255,
+      "src": "assets/images/Projects/lost-explorer-map-editor.jpg",
+      "caption": "The map editor: tiles, props, weather and hazards",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "d3",
+      "type": "image",
+      "x": 1100,
+      "y": 1620,
+      "w": 320,
+      "h": 245,
+      "src": "assets/images/Projects/lost-explorer-book.jpg",
+      "caption": "A book's spread: the brief on the left, its islands on the right",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "d6",
+      "type": "image",
+      "x": 1480,
+      "y": 1620,
+      "w": 340,
+      "h": 190,
+      "src": "assets/images/Projects/lost-explorer-wiki.jpg",
+      "caption": "The in-game wiki, generated from data/",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "d4",
+      "type": "image",
+      "x": 1860,
+      "y": 1620,
+      "w": 480,
+      "h": 255,
+      "src": "assets/images/Projects/lost-explorer-book-designer.jpg",
+      "caption": "The book designer: pages in order, islands and bosses",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "l1",
+      "type": "link",
+      "x": -50,
+      "y": 1940,
+      "w": 300,
+      "h": 56,
+      "text": "Source on GitHub",
+      "href": "https://github.com/BastianMuratory/PokemonLostExplorer",
+      "icon": "↗"
+    },
+    {
+      "id": "l2",
+      "type": "link",
+      "x": 280,
+      "y": 1940,
+      "w": 340,
+      "h": 56,
+      "text": "Developer wiki (GitHub Pages)",
+      "href": "https://bastianmuratory.github.io/PokemonLostExplorer/",
+      "icon": "▤"
+    },
+    {
+      "id": "l3",
+      "type": "link",
+      "x": 650,
+      "y": 1940,
+      "w": 320,
+      "h": 56,
+      "text": "Sprites: PMD SpriteCollab",
+      "href": "https://github.com/PMDCollab/SpriteCollab",
+      "icon": "↗"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "a1",
+      "to": "a2",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "reads once",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e2",
+      "from": "a2",
+      "to": "a3",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "resolves to",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e3",
+      "from": "a4",
+      "to": "a1",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "label": "",
+      "style": "dotted",
+      "arrow": "none",
+      "color": "#8a8078"
+    },
+    {
+      "id": "e5",
+      "from": "b1",
+      "to": "b2",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "then",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#f08c5d"
+    },
+    {
+      "id": "e6",
+      "from": "b2",
+      "to": "b3",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "End turn",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#f08c5d"
+    },
+    {
+      "id": "e7",
+      "from": "b3",
+      "to": "b1",
+      "fromSide": "left",
+      "toSide": "bottom",
+      "label": "next turn",
+      "style": "dashed",
+      "arrow": "end",
+      "color": "#f08c5d"
+    },
+    {
+      "id": "e10",
+      "from": "a3",
+      "to": "b1",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "starts",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e11",
+      "from": "c1",
+      "to": "c2",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "team prep",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e12",
+      "from": "c2",
+      "to": "c3",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "each mission",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e13",
+      "from": "c3",
+      "to": "c7",
+      "fromSide": "left",
+      "toSide": "right",
+      "label": "the last one",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e14",
+      "from": "c7",
+      "to": "c1",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "label": "back to camp",
+      "style": "dashed",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e15",
+      "from": "d1",
+      "to": "d2",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "or write one",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#f08c5d"
+    },
+    {
+      "id": "e16",
+      "from": "d2",
+      "to": "d5",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "",
+      "style": "dotted",
+      "arrow": "none",
+      "color": "#8a8078"
+    }
+  ]
+}
+  </script>
+</body>
+</html>

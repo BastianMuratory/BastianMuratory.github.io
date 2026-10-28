@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../../assets/images/me600.png" />
+  <title>Bugtrack - Bastian Muratory</title>
+  <meta name="description" content="A bug and feature tracker for a small team on a Raspberry Pi: Flask, four JSON files, no database server, nothing fetched from the internet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/canvas.css">
+
+  <script defer src="../../js/canvas/renderer.js"></script>
+  <script defer src="../../js/canvas/viewer.js"></script>
+</head>
+<body class="project-canvas-body">
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="../../index.html" class="button button-secondary">Home</a>
+    </div>
+    <div class="navbar-center">
+      <a href="../projects.html">Projects</a>
+      <a href="../origami.html">Origami</a>
+      <a href="../games-reviews.html">Games</a>
+      <a href="../tools.html">Tools</a>
+    </div>
+    <div class="navbar-right">
+      <a href="mailto:bastian.muratory@gmail.com" class="button button-secondary">Contact Me</a>
+    </div>
+  </nav>
+
+  <header class="project-head">
+    <a class="project-back" href="../projects.html">← All projects</a>
+    <div class="project-head-main">
+      <div>
+        <h1>Bugtrack</h1>
+        <p>A bug and feature tracker for a small team on a Raspberry Pi: Flask, four JSON files, no database server, nothing fetched from the internet</p>
+      </div>
+      <div class="tech-chips">
+          <span class="tech-chip">Python</span>
+          <span class="tech-chip">Flask</span>
+          <span class="tech-chip">JSON</span>
+          <span class="tech-chip">JavaScript</span>
+          <span class="tech-chip">Raspberry Pi</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="cm-stage project-stage" data-base="../../">
+    <div class="cm-viewport"></div>
+    <div class="cm-hint">Drag to move · scroll to zoom · double-click to zoom in</div>
+    <div class="cm-controls">
+      <button type="button" data-cm-action="in" title="Zoom in">+</button>
+      <button type="button" data-cm-action="out" title="Zoom out">−</button>
+      <button type="button" data-cm-action="fit" title="Fit to screen">⤢</button>
+      <button type="button" data-cm-action="outline" title="Read as a list">☰</button>
+    </div>
+    <div class="cm-outline"></div>
+  </div>
+
+  <script type="application/json" id="canvas-data">
+{
+  "title": "Bugtrack",
+  "subtitle": "A bug and feature tracker for a small team on a Raspberry Pi: Flask, four JSON files, no database server, nothing fetched from the internet",
+  "tech": [
+    "Python",
+    "Flask",
+    "JSON",
+    "JavaScript",
+    "Raspberry Pi"
+  ],
+  "nodes": [
+    {
+      "id": "t1",
+      "type": "title",
+      "x": -40,
+      "y": -120,
+      "w": 780,
+      "h": 170,
+      "text": "Bugtrack",
+      "kicker": "2026 · personal project · Flask · JSON files · Raspberry Pi",
+      "size": 52
+    },
+    {
+      "id": "p1",
+      "type": "text",
+      "x": -40,
+      "y": 90,
+      "w": 380,
+      "h": 300,
+      "text": "### Bugs and features, side by side\nA lightweight tracker for a small team: a card grid of bugs sorted by criticality, the same for features by priority, a Kanban board where both mix per release, and archives for finished projects. French UI, several people at once, offline on a Raspberry Pi."
+    },
+    {
+      "id": "hero",
+      "type": "image",
+      "x": 410,
+      "y": 80,
+      "w": 660,
+      "h": 388,
+      "src": "assets/images/Projects/bugtracker-board.jpg",
+      "caption": "The board: releases as columns, bugs and features on the same cards",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "bugs",
+      "type": "image",
+      "x": 1100,
+      "y": 80,
+      "w": 560,
+      "h": 250,
+      "src": "assets/images/Projects/bugtracker-bugs.jpg",
+      "caption": "Bugs, sorted by criticality and then by freshness",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "chooser",
+      "type": "image",
+      "x": 1100,
+      "y": 360,
+      "w": 560,
+      "h": 270,
+      "src": "assets/images/Projects/bugtracker-new.jpg",
+      "caption": "« + Nouveau »: a bug or a feature, each with its own form",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "nums",
+      "type": "text",
+      "x": 1690,
+      "y": 80,
+      "w": 300,
+      "h": 250,
+      "text": "### By the numbers\n- 12 pages, 18 API endpoints\n- 4 JSON files, 0 database server\n- 2 dependencies: Flask, waitress\n- 59 KB of JS, 36 KB of CSS, by hand\n- 8 commits, 22–23 June 2026"
+    },
+    {
+      "id": "why",
+      "type": "note",
+      "x": 1690,
+      "y": 360,
+      "w": 300,
+      "h": 250,
+      "rotate": 1.5,
+      "tone": "yellow",
+      "text": "Made for a Pi shared by a few people: plain files you can back up or fix by hand, writes that cannot half-happen, and not one request to the outside world."
+    },
+    {
+      "id": "g1",
+      "type": "group",
+      "x": -90,
+      "y": 680,
+      "w": 1870,
+      "h": 610,
+      "label": "On the Pi · one request, from the LAN to the JSON files"
+    },
+    {
+      "id": "d1",
+      "type": "text",
+      "x": -50,
+      "y": 745,
+      "w": 400,
+      "h": 250,
+      "text": "### Served by waitress\n`waitress-serve --host=0.0.0.0 --port=5000 app:app` behind a `systemd` unit (`Restart=on-failure`); the team reaches it at `http://<pi>:5000`. Flask's dev server is for testing only."
+    },
+    {
+      "id": "d4",
+      "type": "text",
+      "x": 410,
+      "y": 745,
+      "w": 400,
+      "h": 250,
+      "text": "### Login first, always\n`require_login()` runs before every request, pages and API alike. No sign-up page: `manage_users.py add <name>` creates an account locally, password hashed with werkzeug's scrypt."
+    },
+    {
+      "id": "d3",
+      "type": "text",
+      "x": 870,
+      "y": 745,
+      "w": 400,
+      "h": 250,
+      "text": "### Safe writes\nOne lock, two layers: a `threading.RLock` in the process and `fcntl.flock` on `data/db.lock` across processes. Every write goes to a `.tmp`, then `os.replace` — a power cut can't leave a half-written base."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "x": 1330,
+      "y": 745,
+      "w": 400,
+      "h": 250,
+      "text": "### Four JSON files\n`bugs.json`, `features.json`, `projects.json`, `users.json` in `data/`; images as files in `data/uploads/`, only their names in the JSON. An old single-file base migrates itself once, with a backup."
+    },
+    {
+      "id": "r1",
+      "type": "text",
+      "x": -50,
+      "y": 1035,
+      "w": 620,
+      "h": 240,
+      "text": "### Routes\n- Pages: `/bugs`, `/features`, `/new`, `/bug/<id>`, `/feature/<id>`, `/board`, `/archived`, `/login`\n- API: `GET` · `POST /api/bugs|features`, `PUT` · `DELETE …/<id>`, `POST …/<id>/move`, `POST` · `DELETE …/<id>/images`\n- Projects: create, rename, dates, delete, archive, restore, reorder — and `GET /api/export`"
+    },
+    {
+      "id": "r2",
+      "type": "text",
+      "x": 630,
+      "y": 1035,
+      "w": 560,
+      "h": 220,
+      "text": "### One rule for the state\nNew items start in `BACKLOG`; give them a project and they move to `TODO`. Dragging a card from « Non assigné » onto a release does the same, and back again; a state set by hand (`WIP`, `DONE`) is left alone."
+    },
+    {
+      "id": "r3",
+      "type": "note",
+      "x": 1250,
+      "y": 1035,
+      "w": 480,
+      "h": 220,
+      "tone": "blue",
+      "text": "Two people editing two different bugs never overwrite each other. Two people on the same bug: the last save wins — a deliberate choice for a team this size. « Sauvegarde » downloads a JSON export of the whole base."
+    },
+    {
+      "id": "g2",
+      "type": "group",
+      "x": -90,
+      "y": 1350,
+      "w": 1870,
+      "h": 720,
+      "label": "The tracker itself"
+    },
+    {
+      "id": "form",
+      "type": "image",
+      "x": -50,
+      "y": 1415,
+      "w": 480,
+      "h": 505,
+      "src": "assets/images/Projects/bugtracker-bug-form.jpg",
+      "caption": "A bug's sheet: fields, five criteria, images, occurrences",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "f1",
+      "type": "text",
+      "x": 470,
+      "y": 1415,
+      "w": 400,
+      "h": 300,
+      "text": "### A bug's sheet\nDescription, a NAS link, observed vs expected behaviour, conditions and frequency; an image gallery (drag and drop, file picker or Ctrl+V of a screenshot); a table of occurrences; five criteria rated 1–5, from product importance to technical effort."
+    },
+    {
+      "id": "f2",
+      "type": "text",
+      "x": 910,
+      "y": 1415,
+      "w": 400,
+      "h": 300,
+      "text": "### The board\nColumns are releases; two fixed columns hold the unassigned items by kind. Per column: a search by ID, title or keyword, add-by-search, and a « ⋯ » menu to move it left or right, rename it, set its dates, archive or delete it."
+    },
+    {
+      "id": "f3",
+      "type": "text",
+      "x": 1350,
+      "y": 1415,
+      "w": 380,
+      "h": 300,
+      "text": "### Features, same but different\n`FEAT-NNN` cards with their own fields — the problem to solve, the expected benefit, a functional description, acceptance criteria — plus the same images, occurrences and criteria, sorted by priority on the same scale."
+    },
+    {
+      "id": "feat",
+      "type": "image",
+      "x": 470,
+      "y": 1745,
+      "w": 400,
+      "h": 192,
+      "src": "assets/images/Projects/bugtracker-features.jpg",
+      "caption": "The features grid",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "login",
+      "type": "image",
+      "x": 910,
+      "y": 1745,
+      "w": 260,
+      "h": 285,
+      "src": "assets/images/Projects/bugtracker-login.jpg",
+      "caption": "The only door in",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "sort",
+      "type": "note",
+      "x": 1200,
+      "y": 1745,
+      "w": 530,
+      "h": 160,
+      "tone": "green",
+      "text": "Cards sort by criticality — CRITIQUE › ÉLEVÉE › MOYENNE › FAIBLE — then by last modification. Dates read dd/mm/yyyy and are stored ISO; ids are `BUG-NNN` and `FEAT-NNN`."
+    },
+    {
+      "id": "l1",
+      "type": "link",
+      "x": -50,
+      "y": 2130,
+      "w": 300,
+      "h": 56,
+      "text": "Source on GitHub",
+      "href": "https://github.com/BastianMuratory/BugTracker",
+      "icon": "↗"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "d1",
+      "to": "d4",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "every request",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e2",
+      "from": "d4",
+      "to": "d3",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "the handler",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e3",
+      "from": "d3",
+      "to": "d2",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "tmp + replace",
+      "style": "solid",
+      "arrow": "end",
+      "color": "#4a9fb5"
+    },
+    {
+      "id": "e4",
+      "from": "f1",
+      "to": "form",
+      "fromSide": "left",
+      "toSide": "right",
+      "label": "",
+      "style": "dotted",
+      "arrow": "none",
+      "color": "#8a8078"
+    }
+  ]
+}
+  </script>
+</body>
+</html>
