@@ -2,6 +2,76 @@
 // Add multiple images to the 'images' array for carousel support
 const origamiData = [ // newest first
   {
+    id: 49,
+    title: "Crimson Dragon",
+    artist: "Lien Quoc Dat",
+    description: "Another frame I wanted to make with different colors this time",
+    images: ["../assets/images/Origami-optimized/CrimsonDragon (1).avif", "../assets/images/Origami-optimized/CrimsonDragon (2).avif", "../assets/images/Origami-optimized/CrimsonDragon (3).avif", "../assets/images/Origami-optimized/CrimsonDragon (4).avif"]
+  },
+  {
+    id: 48,
+    title: "Toucan",
+    artist: "Jiahui Li (Syn)",
+    description: "I really like this little bird, so I gave him a branch to sit on !",
+    images: ["../assets/images/Origami-optimized/Toucan (1).avif", "../assets/images/Origami-optimized/Toucan (2).avif"]
+  },
+  {
+    id: 47,
+    title: "Violin",
+    artist: "Gen Hagiwara",
+    description: "Really nice model ! Didn't expect it to end up so well because I messed up at different places, but oh well, that's part of the fun !",
+    images: ["../assets/images/Origami-optimized/Violin (1).avif", "../assets/images/Origami-optimized/Violin (2).avif", "../assets/images/Origami-optimized/Violin (3).avif"]
+  },
+  {
+    id: 46,
+    title: "Tree frog",
+    artist: "Robert J. Lang",
+    description: "My frist model from the book \"Origami Design Secrets\", quite challenging but worth it !",
+    images: ["../assets/images/Origami-optimized/TreeFrog (1).avif", "../assets/images/Origami-optimized/TreeFrog (2).avif", "../assets/images/Origami-optimized/TreeFrog (3).avif", "../assets/images/Origami-optimized/TreeFrog (4).avif", "../assets/images/Origami-optimized/TreeFrog (5).avif"]
+  },
+  {
+    id: 45,
+    title: "Manta ray",
+    artist: "Please contact me if you know the author!",
+    description: "Unfortunately I couldn't find the tutorial I followed so I lost the original artist :c",
+    images: ["../assets/images/Origami-optimized/MantaRay (1).avif", "../assets/images/Origami-optimized/MantaRay (2).avif", "../assets/images/Origami-optimized/MantaRay (3).avif"]
+  },
+  {
+    id: 44,
+    title: "House cat",
+    artist: "Katsuta Kyohei",
+    description: "I was trying some new paper for this one !",
+    images: ["../assets/images/Origami-optimized/HouseCat (1).avif", "../assets/images/Origami-optimized/HouseCat (2).avif", "../assets/images/Origami-optimized/HouseCat (3).avif"]
+  },
+  {
+    id: 43,
+    title: "Griffin",
+    artist: "Lien Quoc Dat",
+    description: "I really enjoy the models of Lien Quoc Dat. Always simple yet elegant",
+    images: ["../assets/images/Origami-optimized/Griffin (1).avif", "../assets/images/Origami-optimized/Griffin (2).avif", "../assets/images/Origami-optimized/Griffin (3).avif", "../assets/images/Origami-optimized/Griffin (4).avif"]
+  },
+  {
+    id: 42,
+    title: "Puffer fish",
+    artist: "Lien Quoc Dat",
+    description: "A little puffer fish ... I always pick paper too small and end up strugling ... But i'm happy with the result !",
+    images: ["../assets/images/Origami-optimized/PufferFish (1).avif", "../assets/images/Origami-optimized/PufferFish (2).avif", "../assets/images/Origami-optimized/PufferFish (3).avif", "../assets/images/Origami-optimized/PufferFish (4).avif", "../assets/images/Origami-optimized/PufferFish (5).avif"]
+  },
+  {
+    id: 41,
+    title: "Dragon Sketch",
+    artist: "Lien Quoc Dat",
+    description: "The process of creation comes and goes, you make mistakes sometimes, change path, but in the end, if you believe, you can make anything !",
+    images: ["../assets/images/Origami-optimized/DragonSketch (1).avif", "../assets/images/Origami-optimized/DragonSketch (2).avif", "../assets/images/Origami-optimized/DragonSketch (3).avif", "../assets/images/Origami-optimized/DragonSketch (4).avif", "../assets/images/Origami-optimized/DragonSketch (5).avif", "../assets/images/Origami-optimized/DragonSketch (6).avif", "../assets/images/Origami-optimized/DragonSketch (7).avif", "../assets/images/Origami-optimized/DragonSketch (8).avif", "../assets/images/Origami-optimized/DragonSketch (9).avif", "../assets/images/Origami-optimized/DragonSketch (10).avif"]
+  },
+  {
+    id: 40,
+    title: "Rose",
+    artist: "Naomiki Sato",
+    description: "A pretty rose made from a pentagon paper, quite hard to make but the result is really nice !",
+    images: ["../assets/images/Origami-optimized/Rose (1).avif", "../assets/images/Origami-optimized/Rose (2).avif", "../assets/images/Origami-optimized/Rose (3).avif", "../assets/images/Origami-optimized/Rose (4).avif", "../assets/images/Origami-optimized/Rose (5).avif"]
+  },
+  {
     id: 1,
     title: "Humanoid Crane",
     artist: "Sasade Shinji",
