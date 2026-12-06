@@ -77,7 +77,7 @@ function renderProjectsPreview() {
           ${tech.map(t => `<span class="tech-chip">${escHtml(t)}</span>`).join('')}
         </div>
         <div class="project-card__cta">
-          ${hasPage ? 'Explore the canvas <span>→</span>' : 'Write-up coming soon'}
+          ${hasPage ? 'See the project <span>→</span>' : 'Write-up coming soon'}
         </div>
       </div>`;
 

@@ -13,9 +13,9 @@
          "text":"Aquarium Monitor", "kicker":"2024", "size":46 },
        { "id":"n2", "type":"text",  "x":..., "text":"**bold** and *italic*" },
        { "id":"n3", "type":"image", "src":"assets/images/Projects/x.jpg",
-         "caption":"...", "fit":"cover", "frame":true },
+         "caption":"...", "fit":"cover", "frame":true, "focus":"top" },
        { "id":"n4", "type":"video", "src":"https://youtu.be/ID" },
-       { "id":"n5", "type":"note",  "text":"...", "tone":"yellow" },
+       { "id":"n5", "type":"note",  "text":"...", "tone":"yellow", "size":18 },
        { "id":"n6", "type":"link",  "text":"View on GitHub", "href":"..." },
        { "id":"n7", "type":"group", "label":"Hardware" }
      ],
@@ -202,6 +202,7 @@
         body = document.createElement('div');
         body.className = 'cm-body';
         if (node.tone) el.classList.add('tone-' + node.tone);
+        if (node.size) body.style.fontSize = node.size + 'px';
         body.innerHTML = miniMarkdown(node.text || '');
         break;
 
@@ -215,6 +216,8 @@
         img.src = this.previews[node.id] || this.resolve(node.src);
         img.alt = node.caption || node.alt || '';
         img.loading = 'lazy';
+        // which part of a cropped picture stays visible: "top", "50% 20%"…
+        if (node.focus) img.style.objectPosition = node.focus;
         img.addEventListener('error', function () {
           img.style.background =
             'repeating-linear-gradient(45deg,#ece2d6,#ece2d6 10px,#e0d4c4 10px,#e0d4c4 20px)';

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="../../assets/images/me600.png" />
   <title>Alien RPG Access Badges - Bastian Muratory</title>
-  <meta name="description" content="Double-sided corporate ID badges for an Alien RPG table: one JSON file in, a duplex-ready A4 sheet out" />
+  <meta name="description" content="Printable ID badges for my Alien RPG table" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="stylesheet" href="../../css/layout.css">
@@ -36,14 +36,12 @@
     <div class="project-head-main">
       <div>
         <h1>Alien RPG Access Badges</h1>
-        <p>Double-sided corporate ID badges for an Alien RPG table: one JSON file in, a duplex-ready A4 sheet out</p>
+        <p>Printable ID badges for my Alien RPG table</p>
       </div>
       <div class="tech-chips">
           <span class="tech-chip">Python</span>
           <span class="tech-chip">Pillow</span>
           <span class="tech-chip">ReportLab</span>
-          <span class="tech-chip">JSON</span>
-          <span class="tech-chip">Print design</span>
       </div>
     </div>
   </header>
@@ -63,411 +61,135 @@
   <script type="application/json" id="canvas-data">
 {
   "title": "Alien RPG Access Badges",
-  "subtitle": "Double-sided corporate ID badges for an Alien RPG table: one JSON file in, a duplex-ready A4 sheet out",
+  "subtitle": "Printable ID badges for my Alien RPG table",
   "tech": [
     "Python",
     "Pillow",
-    "ReportLab",
-    "JSON",
-    "Print design"
+    "ReportLab"
   ],
   "nodes": [
     {
       "id": "t1",
       "type": "title",
-      "x": -40,
-      "y": -120,
-      "w": 760,
-      "h": 170,
-      "text": "Alien RPG Access Badges",
-      "kicker": "2026 · personal project · Python · Pillow + ReportLab",
-      "size": 52
+      "x": 0,
+      "y": 0,
+      "w": 560,
+      "h": 140,
+      "text": "A badge for every player",
+      "kicker": "2026 · Python · for my Alien RPG table",
+      "size": 42
     },
     {
       "id": "p1",
       "type": "text",
-      "x": -40,
-      "y": 90,
-      "w": 360,
-      "h": 270,
-      "text": "### Props for the table\nFor an Alien RPG game: each character gets a corporate ID badge in the company's colours, with a clearance gauge on the front and a terminal login on the back. 88 × 63 mm, landscape — trading-card size, so they slip into ordinary card sleeves."
-    },
-    {
-      "id": "hero",
-      "type": "image",
-      "x": 360,
-      "y": 80,
-      "w": 640,
-      "h": 505,
-      "src": "assets/images/Projects/alien-badges-hero.jpg",
-      "caption": "The four companies: Weyland-Yutani, Seegson, Prodigy Corporation, Lasalle Bionational",
-      "fit": "cover",
-      "frame": true
-    },
-    {
-      "id": "stable",
-      "type": "note",
-      "x": 1040,
-      "y": 80,
-      "w": 300,
-      "h": 240,
-      "rotate": -1.5,
-      "tone": "yellow",
-      "text": "Re-running never changes a badge already printed: every invented value — employee number, clearance, posting, dates, serial — is seeded from the company and the character's name."
-    },
-    {
-      "id": "nums",
-      "type": "text",
-      "x": 1380,
-      "y": 80,
-      "w": 300,
-      "h": 250,
-      "text": "### By the numbers\n- one Python file, 1 210 lines\n- 4 companies, 8 layouts\n- 300 DPI, 88 × 63 mm\n- 8 badges per A4 sheet\n- 21 printed labels, all overridable\n- Pillow + ReportLab, nothing else"
-    },
-    {
-      "id": "p2",
-      "type": "text",
-      "x": 1040,
-      "y": 360,
-      "w": 640,
-      "h": 200,
-      "text": "### Four keys are enough\n`compagnie`, `nom`, `prenom`, `profession` make a badge. Everything else is either optional decoration (login, password, a quote for the back, a photo, logos) or a pin on a value the script would otherwise invent (clearance, site, blood type, dates)."
-    },
-    {
-      "id": "run",
-      "type": "text",
-      "x": 1720,
-      "y": 80,
-      "w": 480,
-      "h": 230,
-      "text": "### Run it\n`pip install pillow reportlab`, then `python3 generateur_cartes.py` reads `personnages.json` — or any file given as the first argument.\n\nEverything lands in `./cartes/`; re-run after an edit and only the badges you changed look different."
-    },
-    {
-      "id": "further",
-      "type": "text",
-      "x": 1720,
-      "y": 350,
-      "w": 480,
-      "h": 210,
-      "text": "### Going further\n`THEMES` for a company's palette and default wording, `DONNEES_COMPAGNIES` for the pools of divisions and postings the random values draw from, the `*_recto` / `*_verso` functions for the layouts themselves."
-    },
-    {
-      "id": "g1",
-      "type": "group",
-      "x": -90,
-      "y": 640,
-      "w": 1150,
-      "h": 700,
-      "label": "The pipeline · personnages.json → cartes/"
-    },
-    {
-      "id": "s1",
-      "type": "text",
-      "x": -50,
-      "y": 705,
-      "w": 320,
-      "h": 250,
-      "text": "### 1 · Read the JSON\n`personnages.json`: the in-fiction year (`annee`, 2183 by default), company-wide label overrides, then one entry per character. Any other file works as the first argument."
-    },
-    {
-      "id": "s2",
-      "type": "text",
-      "x": 330,
-      "y": 705,
-      "w": 320,
-      "h": 250,
-      "text": "### 2 · Invent, but stably\n`generer_donnees()` seeds a `random.Random` with company + name, then draws the employee number, clearance, division, posting, blood type, dates and serial. Any of them can be pinned in the JSON."
-    },
-    {
-      "id": "s3",
-      "type": "text",
-      "x": 710,
-      "y": 705,
-      "w": 320,
-      "h": 250,
-      "text": "### 3 · Theme and labels\n`THEMES` holds each company's palette and every printed label. Overrides merge in two levels, company then character; labels can embed `{n}`, `{id}`, `{site}`, `{annee}`…"
-    },
-    {
-      "id": "s4",
-      "type": "text",
-      "x": 710,
-      "y": 1015,
-      "w": 320,
-      "h": 250,
-      "text": "### 4 · Draw both sides\nOne `*_recto` / `*_verso` function per company, pure Pillow: magnetic stripe, barcode, MRZ lines, microprint, hex mesh, double helix, hazard chevrons, rounded corners."
-    },
-    {
-      "id": "s5",
-      "type": "text",
-      "x": 330,
-      "y": 1015,
-      "w": 320,
-      "h": 250,
-      "text": "### 5 · Logos and photos\nA logo's flat background is cut out automatically, so files exported as-is work; with none, a stylised logo is drawn in code. A photo is cropped to the frame and recoloured as a duotone of the palette."
-    },
-    {
-      "id": "s6",
-      "type": "text",
-      "x": -50,
-      "y": 1015,
-      "w": 320,
-      "h": 250,
-      "text": "### 6 · Lay out the sheet\nReportLab places 2 × 4 badges per A4 page with cut marks. The back pages are **mirrored**, so a duplex print flipped on the long edge lines up front and back."
-    },
-    {
-      "id": "g2",
-      "type": "group",
-      "x": 1100,
-      "y": 640,
-      "w": 1100,
-      "h": 700,
-      "label": "What comes out · cartes/"
-    },
-    {
-      "id": "o1",
-      "type": "image",
-      "x": 1140,
-      "y": 705,
-      "w": 300,
-      "h": 255,
-      "src": "assets/images/Projects/alien-badges-wy-recto.png",
-      "caption": "Front: identity, clearance gauge, barcode",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "o2",
-      "type": "image",
-      "x": 1470,
-      "y": 705,
-      "w": 300,
-      "h": 255,
-      "src": "assets/images/Projects/alien-badges-wy-verso.png",
-      "caption": "Back: logo, quote, login and password, MRZ",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "o3",
-      "type": "text",
-      "x": 1800,
-      "y": 705,
-      "w": 360,
-      "h": 255,
-      "text": "### Files\n- `NOM_Prenom_recto.png` / `_verso.png` — 300 DPI, transparent background\n- `planche_impression.pdf` — A4, 8 per page, cut marks\n- `apercu.png` — a contact sheet of every badge"
-    },
-    {
-      "id": "o4",
-      "type": "image",
-      "x": 1140,
-      "y": 1000,
-      "w": 420,
-      "h": 332,
-      "src": "assets/images/Projects/alien-badges-print-sheet.jpg",
-      "caption": "The print sheet: fronts, then the backs mirrored",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "o5",
-      "type": "note",
-      "x": 1590,
-      "y": 1010,
-      "w": 290,
-      "h": 200,
-      "tone": "blue",
-      "text": "Print at **100 %** — never \"fit to page\" — duplex, flipped on the **long edge**. The back pages are already mirrored for that setting."
-    },
-    {
-      "id": "legal",
-      "type": "note",
-      "x": 1910,
-      "y": 1010,
-      "w": 250,
-      "h": 230,
-      "rotate": 1.5,
-      "tone": "pink",
-      "text": "A fan-made prop for a home Alien RPG table, free and unofficial. The Alien universe, its companies and their logos belong to their rights holders."
-    },
-    {
-      "id": "g3",
-      "type": "group",
-      "x": -90,
-      "y": 1400,
-      "w": 2290,
-      "h": 690,
-      "label": "Four companies, four looks · palettes taken from the logos"
-    },
-    {
-      "id": "k1",
-      "type": "text",
-      "x": -50,
-      "y": 1465,
-      "w": 520,
+      "x": 0,
+      "y": 160,
+      "w": 560,
       "h": 150,
-      "text": "### Weyland-Yutani\nBlack, signal yellow, grey. A fine grid, hazard chevrons, a barcode and two machine-readable lines on the back, like a passport."
-    },
-    {
-      "id": "k2",
-      "type": "text",
-      "x": 510,
-      "y": 1465,
-      "w": 520,
-      "h": 150,
-      "text": "### Seegson\nWarm black, gold, olive: a 70s look, set in Poppins, with diagonal stripes, a badge slot and a slogan banner."
-    },
-    {
-      "id": "k3",
-      "type": "text",
-      "x": 1070,
-      "y": 1465,
-      "w": 520,
-      "h": 150,
-      "text": "### Prodigy Corporation\nLight paper and black, monochrome: a pill-shaped ID, a footer line and the company's bear."
-    },
-    {
-      "id": "k4",
-      "type": "text",
-      "x": 1630,
-      "y": 1465,
-      "w": 520,
-      "h": 150,
-      "text": "### Lasalle Bionational\nNight blue, steel blue, grey. A double helix, a hexagonal clearance gauge and the blood type on the front."
-    },
-    {
-      "id": "k1i",
-      "type": "image",
-      "x": -50,
-      "y": 1645,
-      "w": 520,
-      "h": 295,
-      "src": "assets/images/Projects/alien-badges-detail.png",
-      "caption": "Weyland-Yutani, bottom of the front at 300 DPI",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "k2i",
-      "type": "image",
-      "x": 510,
-      "y": 1645,
-      "w": 520,
-      "h": 410,
-      "src": "assets/images/Projects/alien-badges-seegson-recto.png",
-      "caption": "Seegson, front",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "k3i",
-      "type": "image",
-      "x": 1070,
-      "y": 1645,
-      "w": 520,
-      "h": 410,
-      "src": "assets/images/Projects/alien-badges-prodigy-verso.png",
-      "caption": "Prodigy, back",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "k4i",
-      "type": "image",
-      "x": 1630,
-      "y": 1645,
-      "w": 520,
-      "h": 410,
-      "src": "assets/images/Projects/alien-badges-lasalle-recto.png",
-      "caption": "Lasalle Bionational, front",
-      "fit": "contain",
-      "frame": true
+      "text": "Write down a name, a job and a company. The script draws a two-sided ID badge, ready to print and cut.",
+      "size": 21
     },
     {
       "id": "l1",
       "type": "link",
-      "x": -50,
-      "y": 2150,
-      "w": 300,
+      "x": 0,
+      "y": 336,
+      "w": 250,
       "h": 56,
       "text": "Source on GitHub",
       "href": "https://github.com/BastianMuratory/Alien-Access-Card-Generator",
       "icon": "↗"
     },
     {
-      "id": "l2",
-      "type": "link",
-      "x": 280,
-      "y": 2150,
-      "w": 380,
-      "h": 56,
-      "text": "README: every JSON key explained",
-      "href": "https://github.com/BastianMuratory/Alien-Access-Card-Generator#readme",
-      "icon": "▤"
+      "id": "legal",
+      "type": "note",
+      "x": 0,
+      "y": 422,
+      "w": 420,
+      "h": 60,
+      "tone": "pink",
+      "text": "A fan-made prop for home games, unofficial and free."
+    },
+    {
+      "id": "hero",
+      "type": "image",
+      "x": 620,
+      "y": 0,
+      "w": 864,
+      "h": 671,
+      "src": "assets/images/Projects/alien-badges-hero.jpg",
+      "caption": "Four companies, four looks",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "in",
+      "type": "note",
+      "x": 0,
+      "y": 791,
+      "w": 250,
+      "h": 170,
+      "tone": "yellow",
+      "text": "**Okafor, Marcus**\nSecurity chief\nWeyland-Yutani",
+      "size": 20,
+      "rotate": -2
+    },
+    {
+      "id": "front",
+      "type": "image",
+      "x": 360,
+      "y": 751,
+      "w": 330,
+      "h": 277,
+      "src": "assets/images/Projects/alien-badges-wy-recto.png",
+      "caption": "Front: who you are",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "back",
+      "type": "image",
+      "x": 714,
+      "y": 751,
+      "w": 330,
+      "h": 277,
+      "src": "assets/images/Projects/alien-badges-wy-verso.png",
+      "caption": "Back: a terminal login",
+      "fit": "contain",
+      "frame": true
+    },
+    {
+      "id": "sheet",
+      "type": "image",
+      "x": 1154,
+      "y": 751,
+      "w": 330,
+      "h": 277,
+      "src": "assets/images/Projects/alien-badges-print-sheet.jpg",
+      "caption": "8 badges per A4 sheet",
+      "fit": "cover",
+      "frame": true
     }
   ],
   "edges": [
     {
       "id": "e1",
-      "from": "s1",
-      "to": "s2",
+      "from": "in",
+      "to": "front",
       "fromSide": "right",
       "toSide": "left",
-      "label": "seeds",
+      "label": "script",
       "style": "solid",
       "arrow": "end",
-      "color": "#4a9fb5"
+      "color": "#f08c5d"
     },
     {
       "id": "e2",
-      "from": "s2",
-      "to": "s3",
+      "from": "back",
+      "to": "sheet",
       "fromSide": "right",
       "toSide": "left",
-      "label": "merges",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    },
-    {
-      "id": "e3",
-      "from": "s3",
-      "to": "s4",
-      "fromSide": "bottom",
-      "toSide": "top",
-      "label": "draws",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    },
-    {
-      "id": "e4",
-      "from": "s4",
-      "to": "s5",
-      "fromSide": "left",
-      "toSide": "right",
-      "label": "with",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    },
-    {
-      "id": "e5",
-      "from": "s5",
-      "to": "s6",
-      "fromSide": "left",
-      "toSide": "right",
-      "label": "then",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    },
-    {
-      "id": "e6",
-      "from": "s4",
-      "to": "o1",
-      "fromSide": "right",
-      "toSide": "left",
-      "label": "gives",
+      "label": "print",
       "style": "solid",
       "arrow": "end",
       "color": "#f08c5d"

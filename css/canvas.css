@@ -196,11 +196,15 @@
 
 .cm-node--image figcaption {
   flex: 0 0 auto;
-  font-size: 12.5px;
-  color: #8a8078;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5a4f45;
   text-align: center;
-  padding-top: 8px;
+  padding-top: 9px;
   line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* video */
@@ -233,6 +237,10 @@
   box-shadow: 2px 4px 12px rgba(45, 37, 32, 0.16);
   overflow: hidden;
 }
+
+.cm-node--note .cm-body > *:first-child { margin-top: 0; }
+.cm-node--note .cm-body > *:last-child { margin-bottom: 0; }
+.cm-node--note p { margin: 0 0 0.35em; }
 
 .cm-node--note.tone-pink .cm-body { background: #ffd4c4; }
 .cm-node--note.tone-blue .cm-body { background: #c9e6ef; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="../../assets/images/me600.png" />
   <title>OctoFlow - Bastian Muratory</title>
-  <meta name="description" content="A small fleet manager for a drone team: each airframe with its radio, payload and encoder, its flight log and its maintenance history" />
+  <meta name="description" content="A simple app to keep track of a drone fleet" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="stylesheet" href="../../css/layout.css">
@@ -36,14 +36,12 @@
     <div class="project-head-main">
       <div>
         <h1>OctoFlow</h1>
-        <p>A small fleet manager for a drone team: each airframe with its radio, payload and encoder, its flight log and its maintenance history</p>
+        <p>A simple app to keep track of a drone fleet</p>
       </div>
       <div class="tech-chips">
           <span class="tech-chip">Python</span>
           <span class="tech-chip">Flask</span>
-          <span class="tech-chip">SQLite</span>
           <span class="tech-chip">JavaScript</span>
-          <span class="tech-chip">REST</span>
       </div>
     </div>
   </header>
@@ -63,294 +61,110 @@
   <script type="application/json" id="canvas-data">
 {
   "title": "OctoFlow",
-  "subtitle": "A small fleet manager for a drone team: each airframe with its radio, payload and encoder, its flight log and its maintenance history",
+  "subtitle": "A simple app to keep track of a drone fleet",
   "tech": [
     "Python",
     "Flask",
-    "SQLite",
-    "JavaScript",
-    "REST"
+    "JavaScript"
   ],
   "nodes": [
     {
-      "id": "t1",
-      "type": "title",
-      "x": -40,
-      "y": -120,
-      "w": 680,
-      "h": 170,
-      "text": "OctoFlow",
-      "kicker": "2026 · personal project · Flask · vanilla JS · SQLite",
-      "size": 52
-    },
-    {
       "id": "logo",
       "type": "image",
-      "x": 660,
-      "y": -95,
-      "w": 280,
-      "h": 120,
+      "x": 0,
+      "y": -10,
+      "w": 220,
+      "h": 104,
       "src": "assets/images/Projects/octoflow-logo.png",
+      "caption": "",
       "fit": "contain",
       "frame": false
     },
     {
+      "id": "t1",
+      "type": "title",
+      "x": 0,
+      "y": 96,
+      "w": 560,
+      "h": 110,
+      "text": "My drone fleet, in one place",
+      "kicker": "2026 · Flask · SQLite",
+      "size": 40
+    },
+    {
       "id": "p1",
       "type": "text",
-      "x": -40,
-      "y": 90,
-      "w": 380,
-      "h": 300,
-      "text": "### One card per drone\nA fleet manager for a small drone team. Each airframe carries its radio link (IP, mesh, model, encryption), its payload (EO / IR cameras) and its video encoder; behind every card, a flight log and a maintenance history. French UI, dark and light themes."
-    },
-    {
-      "id": "hero",
-      "type": "image",
-      "x": 410,
-      "y": 80,
-      "w": 440,
-      "h": 485,
-      "src": "assets/images/Projects/octoflow-panel-details.jpg",
-      "caption": "The detail panel: system, radio and payload in one screen",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "gridd",
-      "type": "image",
-      "x": 880,
-      "y": 80,
-      "w": 620,
-      "h": 232,
-      "src": "assets/images/Projects/octoflow-grid-dark.jpg",
-      "caption": "The fleet: one card per drone, a status dot and three doors into the panel",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "gridl",
-      "type": "image",
-      "x": 880,
-      "y": 342,
-      "w": 620,
-      "h": 232,
-      "src": "assets/images/Projects/octoflow-grid-light.jpg",
-      "caption": "The same grid in the light theme",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "timeline",
-      "type": "text",
-      "x": 880,
-      "y": 604,
-      "w": 620,
-      "h": 160,
-      "text": "### Timeline\n12 Jan 2026: a prototype on a JSON file with flippable cards. 17 Feb: rebuilt on Flask + SQLite. March: the detail panel, then flights. 23 Apr: the operations panel. 38 commits."
-    },
-    {
-      "id": "nums",
-      "type": "text",
-      "x": 1530,
-      "y": 80,
-      "w": 300,
-      "h": 250,
-      "text": "### By the numbers\n- 9 REST routes, one blueprint\n- 6 SQLite tables\n- 23 KB of JavaScript, no framework\n- 4 HTML templates, fetched once\n- 38 commits, Jan → Apr 2026"
-    },
-    {
-      "id": "todo",
-      "type": "note",
-      "x": 1530,
-      "y": 360,
-      "w": 300,
-      "h": 250,
-      "rotate": 1.5,
-      "tone": "lilac",
-      "text": "**Still to wire:** the search box, « Créer une ressource » and « Supprimer » have no handler yet, and `tests/test_api.py` still targets the January prototype's `/resources` API."
-    },
-    {
-      "id": "g1",
-      "type": "group",
-      "x": -90,
-      "y": 800,
-      "w": 1830,
-      "h": 620,
-      "label": "Architecture · browser → Flask → SQLite"
-    },
-    {
-      "id": "f1",
-      "type": "text",
-      "x": -50,
-      "y": 865,
-      "w": 380,
-      "h": 270,
-      "text": "### The browser\n`index.html` and ES modules: `app.js` boots, `templateLoader.js` fetches the four HTML templates once and clones them, `droneCard.js` fills the grid, `detailPanel.js` runs the side panel. Bootstrap for the shell, hand-written CSS for the rest."
-    },
-    {
-      "id": "f2",
-      "type": "text",
-      "x": 390,
-      "y": 865,
-      "w": 380,
-      "h": 270,
-      "text": "### api.js\nOne `fetch` wrapper per route — `getDrones`, `updateDrone`, `getFlights`, `createFlight`, `createOperation`… — and a `drone-updated` event that re-renders the grid after every save."
-    },
-    {
-      "id": "f3",
-      "type": "text",
-      "x": 830,
-      "y": 865,
-      "w": 380,
-      "h": 270,
-      "text": "### Flask\n`main.py` serves `front/` as static files and registers the `drones` blueprint, CORS on. Every handler opens the SQLite connection as a context manager, runs its SQL and returns JSON."
-    },
-    {
-      "id": "f4",
-      "type": "text",
-      "x": 1270,
-      "y": 865,
-      "w": 380,
-      "h": 270,
-      "text": "### SQLite\n`database.db`, six tables: `Drone` joins its `Radio` (1 : 1) and `Payload`; `Flights` and `Operation` hang off a drone; `GCS` for the ground stations. `sqlite3.Row`, so rows read like dicts."
-    },
-    {
-      "id": "r1",
-      "type": "text",
-      "x": -50,
-      "y": 1175,
-      "w": 640,
-      "h": 200,
-      "text": "### Routes\n- `GET /drones` — every drone with its radio and payload, one LEFT JOIN\n- `PUT` · `DELETE /drones/<id>`\n- `GET` · `POST /drones/<id>/flights`, `PUT …/flights/<fid>`\n- `GET` · `POST /drones/<id>/operations`, `PUT …/operations/<oid>`"
-    },
-    {
-      "id": "r2",
-      "type": "text",
-      "x": 650,
-      "y": 1175,
-      "w": 640,
-      "h": 200,
-      "text": "### A drone's record\nStatus −1 / 0 / 1 (red, amber or green dot; green adds « Prêt à voler ! »), waterproof, PIX double-layer support, C5/C6 class mark, encoder with SD card and version. Radio: IP, mesh, model, AES type, frequency range. Payload: EO / IR, sensor notes, reverse mounting."
-    },
-    {
-      "id": "r3",
-      "type": "note",
-      "x": 1350,
-      "y": 1175,
-      "w": 300,
-      "h": 200,
-      "tone": "blue",
-      "text": "Partial updates everywhere: a `PUT` body may hold any subset of fields — `COALESCE(?, column)` keeps whatever wasn't sent."
-    },
-    {
-      "id": "g2",
-      "type": "group",
-      "x": -90,
-      "y": 1480,
-      "w": 1830,
-      "h": 630,
-      "label": "The front end · one panel, three tabs, one edit mode"
-    },
-    {
-      "id": "u1",
-      "type": "image",
-      "x": -50,
-      "y": 1545,
-      "w": 420,
-      "h": 465,
-      "src": "assets/images/Projects/octoflow-panel-edit.jpg",
-      "caption": "Edit mode: fields unlock, the other tabs lock",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "u2",
-      "type": "image",
-      "x": 410,
-      "y": 1545,
-      "w": 420,
-      "h": 465,
-      "src": "assets/images/Projects/octoflow-panel-flights.jpg",
-      "caption": "Vols: pilot, duration, a running total",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "u3",
-      "type": "image",
-      "x": 870,
-      "y": 1545,
-      "w": 420,
-      "h": 465,
-      "src": "assets/images/Projects/octoflow-panel-unsaved.jpg",
-      "caption": "Closing mid-edit asks first",
-      "fit": "contain",
-      "frame": true
-    },
-    {
-      "id": "u4",
-      "type": "text",
-      "x": 1330,
-      "y": 1545,
-      "w": 320,
-      "h": 245,
-      "text": "### The detail panel\nThree tabs — Détails, Vols, Opérations — and one edit mode: fields unlock, the other tabs lock, **Sauvegarder** writes with `PUT`, **Annuler** reloads. Closing mid-edit (✖, the overlay or Escape) asks first."
-    },
-    {
-      "id": "u5",
-      "type": "text",
-      "x": 1330,
-      "y": 1820,
-      "w": 320,
-      "h": 245,
-      "text": "### Small touches\nCards fade in one by one, 50 ms apart. The theme is applied before first paint and kept in `localStorage`. Flights show a cumulative time; the encryption key hides behind an eye button."
+      "x": 0,
+      "y": 222,
+      "w": 560,
+      "h": 118,
+      "text": "Each drone gets a card with its gear, its flight log and its repairs. Made for a small drone team.",
+      "size": 21
     },
     {
       "id": "l1",
       "type": "link",
-      "x": -50,
-      "y": 2170,
-      "w": 300,
+      "x": 0,
+      "y": 364,
+      "w": 250,
       "h": 56,
       "text": "Source on GitHub",
       "href": "https://github.com/BastianMuratory/OctoFlow",
       "icon": "↗"
+    },
+    {
+      "id": "hero",
+      "type": "image",
+      "x": 620,
+      "y": 70,
+      "w": 900,
+      "h": 304,
+      "src": "assets/images/Projects/octoflow-grid-dark.jpg",
+      "caption": "One card per drone. Green dot: ready to fly",
+      "fit": "cover",
+      "frame": true
+    },
+    {
+      "id": "i1",
+      "type": "image",
+      "x": 0,
+      "y": 500,
+      "w": 473,
+      "h": 357,
+      "src": "assets/images/Projects/octoflow-panel-details.jpg",
+      "caption": "Everything about one drone",
+      "fit": "cover",
+      "frame": true,
+      "focus": "center top"
+    },
+    {
+      "id": "i2",
+      "type": "image",
+      "x": 523,
+      "y": 500,
+      "w": 473,
+      "h": 357,
+      "src": "assets/images/Projects/octoflow-panel-flights.jpg",
+      "caption": "Every flight, logged",
+      "fit": "cover",
+      "frame": true,
+      "focus": "center top"
+    },
+    {
+      "id": "i3",
+      "type": "image",
+      "x": 1046,
+      "y": 500,
+      "w": 473,
+      "h": 357,
+      "src": "assets/images/Projects/octoflow-panel-edit.jpg",
+      "caption": "Edit a drone in one click",
+      "fit": "cover",
+      "frame": true,
+      "focus": "center top"
     }
   ],
-  "edges": [
-    {
-      "id": "e1",
-      "from": "f1",
-      "to": "f2",
-      "fromSide": "right",
-      "toSide": "left",
-      "label": "imports",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    },
-    {
-      "id": "e2",
-      "from": "f2",
-      "to": "f3",
-      "fromSide": "right",
-      "toSide": "left",
-      "label": "fetch · JSON",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    },
-    {
-      "id": "e3",
-      "from": "f3",
-      "to": "f4",
-      "fromSide": "right",
-      "toSide": "left",
-      "label": "sqlite3",
-      "style": "solid",
-      "arrow": "end",
-      "color": "#4a9fb5"
-    }
-  ]
+  "edges": []
 }
   </script>
 </body>

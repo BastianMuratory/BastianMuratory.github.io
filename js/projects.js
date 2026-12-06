@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<p class="project-card__desc">' + esc(project.description) + '</p>' +
         '<div class="project-card__tech">' + techChips(project) + '</div>' +
         '<div class="project-card__cta">' +
-          (hasPage ? 'Explore the canvas <span>→</span>' : 'Write-up coming soon') +
+          (hasPage ? 'See the project <span>→</span>' : 'Write-up coming soon') +
         '</div>' +
       '</div>';
 
