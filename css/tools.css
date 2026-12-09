@@ -122,3 +122,683 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ============================================
+   Video to GIF (pages/tools/video-to-gif.html)
+   A dark stage for the video, coral crop marks,
+   a filmstrip timeline, settings on the right.
+   ============================================ */
+.gif-tool {
+  --gif-accent: var(--color-primary);
+  --gif-accent-ink: #b4532a;  /* coral, dark enough for text on white */
+  --gif-stage: #1d1916;
+  --gif-stage-mute: #a39a92;
+  --gif-line: #e0d5ca;
+  width: 100%;
+}
+
+.gif-tool * {
+  min-width: 0;
+}
+
+.gif-tool :focus-visible {
+  outline: 2px solid var(--gif-accent);
+  outline-offset: 2px;
+}
+
+.gif-tn {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gif-tool kbd {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid #5a524c;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  color: #ddd;
+}
+
+.gif-offscreen {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* File name bar, shown once a video is open */
+.gif-filebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background-color: var(--color-bg-neutral);
+  border-radius: 12px;
+}
+
+.gif-fname {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.gif-fmeta {
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+.gif-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .gif-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Stage --- */
+.gif-stage {
+  background-color: var(--gif-stage);
+  color: #f1f1f1;
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.gif-stage.is-off .gif-transport,
+.gif-stage.is-off .gif-timeline,
+.gif-stage.is-off .gif-range,
+.gif-stage.is-off .gif-keys {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.gif-screen {
+  display: grid;
+  place-items: center;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.gif-dragging .gif-screen {
+  outline: 3px dashed var(--gif-accent);
+  outline-offset: -3px;
+}
+
+.gif-drop {
+  position: relative;
+  width: 100%;
+  min-height: min(56vh, 480px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+/* Four corner crop marks around the drop zone */
+.gif-marks {
+  position: absolute;
+  inset: 14% 12%;
+  pointer-events: none;
+  transition: inset 0.25s;
+  background:
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 0 0 / 40px 4px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 0 0 / 4px 40px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 100% 0 / 40px 4px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 100% 0 / 4px 40px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 0 100% / 40px 4px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 0 100% / 4px 40px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 100% 100% / 40px 4px,
+    linear-gradient(var(--gif-accent), var(--gif-accent)) 100% 100% / 4px 40px;
+  background-repeat: no-repeat;
+}
+
+body.gif-dragging .gif-marks {
+  inset: 7% 6%;
+}
+
+.gif-drop-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.1;
+  font-weight: 700;
+  color: #fff;
+}
+
+.gif-drop p {
+  margin: 0;
+  color: var(--gif-stage-mute);
+}
+
+.gif-drop .gif-drop-btn {
+  position: relative;
+}
+
+.gif-drop .gif-err {
+  color: #ff9a8a;
+  max-width: 44ch;
+}
+
+.gif-vwrap {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.gif-vwrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Crop frame: everything outside it is darkened */
+.gif-crop {
+  position: absolute;
+  outline: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.58);
+  cursor: move;
+}
+
+.gif-crop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(255, 255, 255, 0.4) 0 33.33%, transparent 0 calc(66.66% - 1px), rgba(255, 255, 255, 0.4) 0 66.66%, transparent 0),
+    linear-gradient(transparent calc(33.33% - 1px), rgba(255, 255, 255, 0.4) 0 33.33%, transparent 0 calc(66.66% - 1px), rgba(255, 255, 255, 0.4) 0 66.66%, transparent 0);
+}
+
+.gif-crop.is-live::before {
+  opacity: 1;
+}
+
+.gif-crop i {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  z-index: 1;
+}
+
+.gif-crop i::after {
+  content: "";
+  position: absolute;
+  border: 0 solid var(--gif-accent);
+}
+
+.gif-crop i[data-h=nw] { left: -18px; top: -18px; cursor: nwse-resize; }
+.gif-crop i[data-h=nw]::after { left: 16px; top: 16px; width: 20px; height: 20px; border-width: 4px 0 0 4px; }
+.gif-crop i[data-h=ne] { right: -18px; top: -18px; cursor: nesw-resize; }
+.gif-crop i[data-h=ne]::after { right: 16px; top: 16px; width: 20px; height: 20px; border-width: 4px 4px 0 0; }
+.gif-crop i[data-h=sw] { left: -18px; bottom: -18px; cursor: nesw-resize; }
+.gif-crop i[data-h=sw]::after { left: 16px; bottom: 16px; width: 20px; height: 20px; border-width: 0 0 4px 4px; }
+.gif-crop i[data-h=se] { right: -18px; bottom: -18px; cursor: nwse-resize; }
+.gif-crop i[data-h=se]::after { right: 16px; bottom: 16px; width: 20px; height: 20px; border-width: 0 4px 4px 0; }
+.gif-crop i[data-h=n] { left: calc(50% - 18px); top: -18px; cursor: ns-resize; }
+.gif-crop i[data-h=n]::after { left: 8px; top: 16px; width: 20px; border-top-width: 4px; }
+.gif-crop i[data-h=s] { left: calc(50% - 18px); bottom: -18px; cursor: ns-resize; }
+.gif-crop i[data-h=s]::after { left: 8px; bottom: 16px; width: 20px; border-bottom-width: 4px; }
+.gif-crop i[data-h=w] { top: calc(50% - 18px); left: -18px; cursor: ew-resize; }
+.gif-crop i[data-h=w]::after { top: 8px; left: 16px; height: 20px; border-left-width: 4px; }
+.gif-crop i[data-h=e] { top: calc(50% - 18px); right: -18px; cursor: ew-resize; }
+.gif-crop i[data-h=e]::after { top: 8px; right: 16px; height: 20px; border-right-width: 4px; }
+
+/* With a fixed ratio only the corners resize */
+.gif-crop.is-locked i[data-h=n],
+.gif-crop.is-locked i[data-h=s],
+.gif-crop.is-locked i[data-h=e],
+.gif-crop.is-locked i[data-h=w] {
+  display: none;
+}
+
+.gif-cdim {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.66);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.gif-crop.is-tiny .gif-cdim {
+  display: none;
+}
+
+/* Transport bar */
+.gif-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gif-ib {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #3a3430;
+  background: #2a2420;
+  color: #fff;
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+}
+
+.gif-ib:hover {
+  border-color: #8a7f77;
+}
+
+.gif-ib.gif-ib-play {
+  background: var(--gif-accent);
+  border-color: var(--gif-accent);
+  color: #fff;
+}
+
+.gif-time {
+  font-size: 17px;
+  margin-inline: 6px;
+}
+
+.gif-time small {
+  font-size: 15px;
+  color: var(--gif-stage-mute);
+}
+
+.gif-spacer {
+  flex: 1;
+}
+
+.gif-mark {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #3a3430;
+  background: #2a2420;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gif-mark:hover {
+  border-color: var(--gif-accent);
+}
+
+/* Filmstrip timeline */
+.gif-timeline {
+  position: relative;
+  height: 76px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  background: #090909;
+}
+
+.gif-timeline canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gif-sel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-block: 3px solid var(--gif-accent);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.gif-sel b {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 12px;
+  background: var(--gif-accent);
+}
+
+.gif-sel b::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  height: 20px;
+  margin-top: -10px;
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.gif-sel .gif-ha { left: 0; border-radius: 5px 0 0 5px; }
+.gif-sel .gif-hb { right: 0; border-radius: 0 5px 5px 0; }
+
+.gif-ph {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Start / end fields */
+.gif-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  color: var(--gif-stage-mute);
+}
+
+.gif-range label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.gif-tin {
+  width: 7.2em;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #3a3430;
+  background: #151210;
+  color: #fff;
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+.gif-range strong {
+  color: #fff;
+  font-weight: 650;
+}
+
+.gif-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.gif-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--gif-accent);
+  flex: none;
+}
+
+.gif-keys {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gif-stage-mute);
+  line-height: 1.9;
+}
+
+/* --- Settings column --- */
+.gif-panel {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.gif-panel:disabled .gif-card:not(.gif-card-export) {
+  opacity: 0.55;
+}
+
+.gif-card {
+  background-color: white;
+  border: 1px solid var(--color-bg-neutral);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.gif-card-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.gif-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gif-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .gif-grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gif-field {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.gif-grid4 .form-control {
+  padding-left: 8px;
+  padding-right: 4px;
+}
+
+.gif-panel .form-range::-webkit-slider-thumb {
+  background-color: var(--gif-accent);
+}
+
+.gif-panel .form-range::-moz-range-thumb {
+  background-color: var(--gif-accent);
+}
+
+.gif-panel .form-check-input:checked {
+  background-color: var(--gif-accent);
+  border-color: var(--gif-accent);
+}
+
+.gif-panel .gif-check {
+  color: var(--color-text-dark);
+}
+
+.gif-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gif-row-between output {
+  color: var(--color-text-dark);
+  font-weight: 700;
+}
+
+/* Segmented pill buttons */
+.gif-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gif-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--gif-line);
+  background: white;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.gif-seg button:hover {
+  border-color: var(--gif-accent);
+}
+
+.gif-seg button[aria-pressed=true] {
+  background: var(--gif-accent);
+  border-color: var(--gif-accent);
+  color: white;
+}
+
+/* Export card */
+.gif-sum {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: normal;
+  color: var(--color-text-dark);
+}
+
+.gif-warn {
+  margin: 0;
+  color: var(--gif-accent-ink);
+  font-size: 14px;
+}
+
+.gif-go {
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gif-go:hover {
+  filter: brightness(1.06);
+}
+
+.gif-go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gif-prog {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-bg-neutral);
+  overflow: hidden;
+}
+
+.gif-prog i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gif-accent);
+  transition: width 0.15s;
+}
+
+.gif-link {
+  border: 0;
+  background: none;
+  color: var(--gif-accent-ink);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.gif-result {
+  display: grid;
+  gap: 10px;
+}
+
+/* Checkerboard behind the preview shows the GIF's real edges */
+.gif-result figure {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: repeating-conic-gradient(var(--color-bg-neutral) 0 25%, white 0 50%) 0 0 / 16px 16px;
+}
+
+.gif-result img {
+  max-width: 100%;
+  max-height: 60vh;
+  margin: auto;
+}
+
+.gif-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  white-space: normal;
+}
+
+.gif-save {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-secondary);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gif-save:hover {
+  background: #3b7d94;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gif-tool *,
+  .gif-tool *::before,
+  .gif-tool *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

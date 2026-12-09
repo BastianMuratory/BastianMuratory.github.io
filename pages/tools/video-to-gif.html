@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+    <link rel="icon" href="../../assets/images/me600.png" />
+		<title>Video to GIF - Bastian Muratory</title>
+    <meta name="description" content="Crop a passage of a video and turn it into an animated GIF, directly in your browser">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/utilities.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/tools.css">
+
+    <!-- gifenc (MIT) + frame encoder; the same file also runs as the Web Worker -->
+    <script defer src="../../js/tools/gif-encoder.js"></script>
+    <script defer src="../../js/tools/video-to-gif.js"></script>
+	</head>
+	<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <a href="../../index.html" class="button button-secondary">Home</a>
+      </div>
+      <div class="navbar-center">
+        <a href="../projects.html">Projects</a>
+        <a href="../origami.html">Origami</a>
+        <a href="../games-reviews.html">Games</a>
+        <a href="../tools.html">Tools</a>
+      </div>
+      <div class="navbar-right">
+        <a href="mailto:bastian.muratory@gmail.com" class="button button-secondary">Contact Me</a>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="container py-4">
+
+      <!-- PAGE HEADER -->
+      <section id="page-header">
+        <h1 class="main-title">🎞️ Video to GIF</h1>
+        <p class="body-text">Draw a frame on a video, pick a passage and export it as an animated GIF. Everything happens in your browser: your video is never uploaded anywhere.</p>
+        <a href="../tools.html" class="card-link mt-3">← Back to Tools</a>
+      </section>
+
+      <!-- TOOL -->
+      <section class="gif-tool">
+
+        <div class="gif-filebar" id="fileInfo" hidden>
+          <div><span class="gif-fname" id="fname"></span> <span class="gif-fmeta gif-tn" id="fmeta"></span></div>
+          <button class="btn btn-outline-primary btn-sm" type="button" data-open>Open another video</button>
+        </div>
+
+        <div class="gif-app">
+
+          <!-- STAGE: video, crop frame, transport, filmstrip -->
+          <section class="gif-stage is-off" id="stage" aria-label="Video and selection">
+            <div class="gif-screen" id="screen">
+              <div class="gif-drop" id="drop">
+                <span class="gif-marks" aria-hidden="true"></span>
+                <h2 class="gif-drop-title">Drag &amp; drop a video here</h2>
+                <p>MP4, WebM or MOV, as long as your browser can play it.</p>
+                <button class="btn btn-outline-primary gif-drop-btn" type="button" data-open>Browse Files</button>
+                <p class="gif-err" id="err" hidden></p>
+              </div>
+              <div class="gif-vwrap" id="vwrap" hidden>
+                <video id="vid" playsinline muted preload="auto"></video>
+                <div class="gif-crop" id="crop"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i><span class="gif-cdim gif-tn" id="cdim"></span></div>
+              </div>
+            </div>
+            <div class="gif-transport">
+              <button class="gif-ib gif-ib-play" id="play" type="button" aria-label="Play"></button>
+              <button class="gif-ib" id="back" type="button" aria-label="Step back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9.5 12z" fill="currentColor"/></svg></button>
+              <button class="gif-ib" id="fwd" type="button" aria-label="Step forward"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l9.5-7z" fill="currentColor"/></svg></button>
+              <span class="gif-time gif-tn"><span id="tnow">0:00.00</span> <small>/ <span id="tdur">0:00.00</span></small></span>
+              <span class="gif-spacer"></span>
+              <button class="gif-mark" id="setA" type="button">Start here <kbd>I</kbd></button>
+              <button class="gif-mark" id="setB" type="button">End here <kbd>O</kbd></button>
+            </div>
+            <div class="gif-timeline" id="tl" aria-label="Video filmstrip: click to move through the video, drag the handles to set the passage">
+              <canvas id="strip"></canvas>
+              <div class="gif-sel" id="sel" style="left:0;width:40%"><b class="gif-ha"></b><b class="gif-hb"></b></div>
+              <div class="gif-ph" id="ph" style="left:0"></div>
+            </div>
+            <div class="gif-range">
+              <label>Start <input class="gif-tin gif-tn" id="ta" inputmode="decimal" autocomplete="off" spellcheck="false" value="0:00.00"></label>
+              <label>End <input class="gif-tin gif-tn" id="tb" inputmode="decimal" autocomplete="off" spellcheck="false" value="0:04.00"></label>
+              <span>Length <strong id="dur" class="gif-tn">4.00 s</strong></span>
+              <label class="gif-check"><input type="checkbox" id="loop"> Loop the passage</label>
+            </div>
+            <p class="gif-keys">Drag on the picture to draw a new frame · <kbd>Space</kbd> play · <kbd>I</kbd> start · <kbd>O</kbd> end · <kbd>←</kbd> <kbd>→</kbd> small step · <kbd>Shift</kbd> + arrows 1&nbsp;s · <kbd>H</kbd> <kbd>V</kbd> flip</p>
+          </section>
+
+          <!-- SETTINGS -->
+          <fieldset class="gif-panel" id="pf" disabled>
+            <section class="gif-card">
+              <h2 class="gif-card-title">Frame</h2>
+              <div class="gif-seg" id="ratio" role="group" aria-label="Frame proportions">
+                <button type="button" data-v="0">Free</button><button type="button" data-v="1">1:1</button><button type="button" data-v="4/3">4:3</button><button type="button" data-v="16/9">16:9</button><button type="button" data-v="9/16">9:16</button><button type="button" data-v="v">Video</button>
+              </div>
+              <div class="gif-grid4">
+                <label class="gif-field">X<input class="form-control" id="cx" type="number" inputmode="numeric" min="0" step="1"></label>
+                <label class="gif-field">Y<input class="form-control" id="cy" type="number" inputmode="numeric" min="0" step="1"></label>
+                <label class="gif-field">Width<input class="form-control" id="cw" type="number" inputmode="numeric" min="2" step="1"></label>
+                <label class="gif-field">Height<input class="form-control" id="ch" type="number" inputmode="numeric" min="2" step="1"></label>
+              </div>
+              <div class="gif-field"><span>Flip the picture</span>
+                <div class="gif-seg" id="flip" role="group" aria-label="Flip the picture">
+                  <button type="button" data-f="h" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2v20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M9.5 5v14H3z" fill="currentColor"/><path d="M14.5 5v14H21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Horizontal</button>
+                  <button type="button" data-f="v" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g transform="rotate(90 12 12)"><path d="M12 2v20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M9.5 5v14H3z" fill="currentColor"/><path d="M14.5 5v14H21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g></svg>Vertical</button>
+                </div>
+              </div>
+              <button class="btn btn-outline-primary" id="full" type="button">Use the whole picture</button>
+            </section>
+
+            <section class="gif-card">
+              <h2 class="gif-card-title">GIF</h2>
+              <label class="gif-field"><span class="gif-row-between">GIF width <output id="owv" class="gif-tn">480 × 270 px</output></span><input class="form-range" id="ow" type="range" min="32" max="480" step="1" value="480"></label>
+              <label class="gif-field"><span class="gif-row-between">Frames per second <output id="fpsv" class="gif-tn">12</output></span><input class="form-range" id="fps" type="range" min="5" max="30" step="1" value="12"></label>
+              <div class="gif-field"><span>Speed</span>
+                <div class="gif-seg" id="speed" role="group" aria-label="Speed"><button type="button" data-v="0.5">0.5×</button><button type="button" data-v="1">1×</button><button type="button" data-v="1.5">1.5×</button><button type="button" data-v="2">2×</button></div>
+              </div>
+              <div class="gif-field"><span>GIF playback</span>
+                <div class="gif-seg" id="rep" role="group" aria-label="GIF playback"><button type="button" data-v="0">Loop forever</button><button type="button" data-v="-1">Play once</button></div>
+              </div>
+              <div class="gif-grid2">
+                <label class="gif-field">Colors<select class="form-select" id="col"><option value="256">256</option><option value="128">128</option><option value="64">64</option><option value="32">32</option></select></label>
+                <label class="gif-field">Palette<select class="form-select" id="pal"><option value="g">Shared</option><option value="f">Per frame</option></select></label>
+              </div>
+              <label class="gif-check"><input class="form-check-input" type="checkbox" id="dit"> Dithering, to smooth out gradients</label>
+            </section>
+
+            <section class="gif-card gif-card-export">
+              <p class="gif-sum gif-tn" id="sum">Open a video to start.</p>
+              <p class="gif-warn" id="warn" hidden>That’s a lot of frames: the GIF will be heavy and slow to make. Shorten the passage, or lower the width or the frames per second.</p>
+              <button class="gif-go" id="go" type="button">Make the GIF</button>
+              <div id="busy" hidden>
+                <div class="gif-prog"><i id="bar"></i></div>
+                <div class="gif-row-between"><span id="ptxt" class="gif-tn">Preparing…</span><button class="gif-link" id="stop" type="button">Cancel</button></div>
+              </div>
+              <p class="gif-warn" id="gerr" hidden></p>
+              <div class="gif-result" id="res" hidden>
+                <figure><img id="gif" alt="Preview of the GIF you made"></figure>
+                <p class="gif-meta gif-tn" id="rmeta"></p>
+                <button class="gif-save" id="save" type="button">Download the GIF</button>
+              </div>
+            </section>
+          </fieldset>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+      <a class="icon-link" href="mailto:bastian.muratory@gmail.com">
+        <img src="../../assets/icons/mail.svg" class="footer-icon" alt="email"/>
+      </a>
+    </div>
+
+    <!-- Hidden helpers: file picker, plus two off-screen players used to grab frames for the GIF and the filmstrip -->
+    <input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.m4v,.mkv" hidden>
+    <video id="cap" class="gif-offscreen" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="tv" class="gif-offscreen" muted playsinline preload="auto" aria-hidden="true"></video>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+	</body>
+</html>
